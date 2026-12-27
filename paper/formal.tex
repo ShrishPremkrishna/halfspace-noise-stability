@@ -1,0 +1,53 @@
+\section{Formal verification and provenance}\label{sec:formal}
+
+The main theorems are proved in Lean~4~\cite{Lean} (version 4.37.0-rc2) with the library mathlib~\cite{mathlib} (commit \texttt{0c200c9b54}). In the notation of the source, Theorems~\ref{thm:near} and~\ref{thm:regular} are
+{\small
+\begin{alltt}
+theorem noise_near_one : \(\exists\) r\(\sb0\) : \(\mathbb{R}\), 0 < r\(\sb0\) \(\wedge\) r\(\sb0\) < 1 \(\wedge\) \(\forall\) r : \(\mathbb{R}\), r\(\sb0\) \(\le\) r \(\to\) r < 1 \(\to\)
+  \(\forall\) (n : \(\mathbb{N}\)) (a : Fin n \(\to\) \(\mathbb{R}\)) (s b : \(\mathbb{R}\)), b = 1 \(\vee\) b = -1 \(\to\) (\(\sum\) i, a i \^{} 2) = 1 \(\to\)
+    2 / \(\pi\) * Real.arcsin r < stab r (threshold a s b)
+theorem regular_noise : \(\exists\) \(\delta\) : \(\mathbb{R}\), 0 < \(\delta\) \(\wedge\) \(\forall\) r : \(\mathbb{R}\), 0 < r \(\to\) r < 1 \(\to\)
+  \(\forall\) (n : \(\mathbb{N}\)) (a : Fin n \(\to\) \(\mathbb{R}\)) (s b : \(\mathbb{R}\)), b = 1 \(\vee\) b = -1 \(\to\) (\(\sum\) i, a i \^{} 2) = 1 \(\to\)
+    (\(\forall\) i, |a i| \(\le\) \(\delta\)) \(\to\) 2 / \(\pi\) * Real.arcsin r < stab r (threshold a s b)
+\end{alltt}
+}
+\noindent In the source the two statements have the names \texttt{NearOneGoal} and \texttt{FullGoal}. Here \texttt{stab r} is $S_r$, defined by the Fourier coefficients, and \texttt{threshold a s b} is the function $\sgn(a\cdot x-s)$ with the value $b$ on ties. Theorem~\ref{thm:compact} is \texttt{homogeneous\_estimate} and \texttt{regular\_noise\_compact}.
+
+The file \texttt{FinalChallenge.lean} states both theorems a second time. It imports only mathlib and writes out all sums. The two versions agree by definition, and the theorems are applied to the second one in \texttt{FinalCheck.lean}. The file \texttt{FinalControls.lean} proves that each statement becomes false if $r=1$ is admitted or if $\frac2\pi$ is replaced by~$\frac3\pi$. The proofs use the three standard axioms \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}, and no result from the literature is assumed. The input~\eqref{eq:input} is proved in Lean in~\cite{P2} and is part of the source.
+
+On December 26, 2026, a clean build of the sources at revision \texttt{c7f78dc0} compiled all $276$ modules of the noise development and its dependencies in $1{,}437$ seconds on one core. Lean and the external libraries were already installed. The export of \texttt{NoiseChallenge.verifiedNearOne} and \texttt{NoiseChallenge.verifiedFull} with all their dependencies occupied $661{,}580{,}551$ bytes. On two runs, \texttt{nanoda} 0.4.31 checked $70{,}040$ declarations without errors, allowing only the three axioms above.
+
+The \texttt{con-leche} checker bundled with Lean 4.37.0-rc2 accepted $67{,}695$ declarations in the same proof export in verified mode and matched both theorems against a separate export of the statements in \texttt{FinalChallenge.lean}. These are the counts reported by the two programs. As a control, we replaced $2/\pi$ by $3/\pi$ in both target statements and reused the verified proof in trusted mode. The comparison failed at the first target, \texttt{verifiedNearOne}, because its type differed.
+
+The table uses names relative to \texttt{Halfspace.Noise} and files in \texttt{lean/Noise}. For Proposition~\ref{prop:slices} the formalization treats moving slices for the constant, linear and absolute value tests, then proves the approximation and summation estimates needed in Section~\ref{sec:round}. For Proposition~\ref{prop:balance} the table gives the consequence of~\eqref{eq:balance} for sequences of counterexamples, with zero, one or two tests.
+\begin{center}
+\small
+\begin{tabular}{@{}lll@{}}
+\toprule
+& Lean theorem & file\\
+\midrule
+Theorems~\ref{thm:near} and~\ref{thm:regular} & \texttt{noise\_near\_one}, \texttt{regular\_noise} & \texttt{Final}\\
+Theorem~\ref{thm:compact}(i) & \texttt{homogeneous\_estimate} & \texttt{AssembleSquare}\\
+Theorem~\ref{thm:compact}(ii) & \texttt{regular\_noise\_compact} & \texttt{AssembleCompact}\\
+Proposition~\ref{prop:stein} & \texttt{stein\_comparison}, \texttt{stein\_corrected} & \texttt{Stein*}\\
+Lemma~\ref{lem:replace} & \texttt{conditional\_replacement} & \texttt{ResampleBound}\\
+Proposition~\ref{prop:rigid} & \texttt{near\_rigid} & \texttt{NearMain}\\
+Corollary~\ref{cor:peres} & \texttt{peres\_sharp} & \texttt{NearMain}\\
+Proposition~\ref{prop:smooth} & \texttt{end\_smooth} & \texttt{SmoothMain}\\
+Proposition~\ref{prop:cross} & \texttt{Cross.cross\_bound} & \texttt{CrossFinal}\\
+Proposition~\ref{prop:tests} & \texttt{end\_projections} & \texttt{CrossProj}\\
+Proposition~\ref{prop:lattice} & \texttt{Round.Inputs.select} & \texttt{RoundSelect}\\
+Proposition~\ref{prop:balance} & \texttt{Round.Data.no\_test} & \texttt{RoundInequality}\\
+ & \texttt{Round.Data.one\_test} & \\
+ & \texttt{Round.Data.two\_test} & \\
+Proposition~\ref{prop:cases} & \texttt{Round.regular\_cases} & \texttt{RoundRegular}\\
+Section~\ref{sec:round}, cases (i) and (ii) & \texttt{Round.pair\_case}, \texttt{Round.many\_halves} & \texttt{RoundPair}, \texttt{RoundMany}\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The file \texttt{claims.md} lists the formal results used for each numbered statement. The accounts of earlier work and priority and the majority limit~\cite{Gopi,LS} are not formalized here. The observation about zero on ties, the deduction of Proposition~\ref{prop:rigid} from Shmalo's theorems, and the example after Proposition~\ref{prop:balance} are outside the formalization.
+
+\emph{Provenance.} AI systems found the proofs, wrote the Lean formalization, searched the literature and wrote this paper (Anthropic Claude and OpenAI Codex). Lean has checked the formal proofs. No person has checked the arguments.
+% SEARCH After checking the sources, insert “On Month D, YYYY, we searched arXiv (including ancillary files), Crossref, OpenAlex, Hexagon, Zenodo, Figshare, GitHub code and public mathematics collections on GitHub.”
+The literature search was not exhaustive.

@@ -1,0 +1,64 @@
+\documentclass[11pt]{amsart}
+\usepackage[letterpaper,hmargin=1.05in,vmargin=.85in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern,amssymb,alltt,booktabs}
+\usepackage[expansion=false]{microtype}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Noise stability of halfspaces against the Gaussian limit of majority},pdfauthor={Shrish Premkrishna}}
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem*{conjecture}{Conjecture}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+
+\newcommand{\E}{\mathbb E}
+\renewcommand{\Pr}{\mathbb P}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\abs}[1]{|#1|}
+\newcommand{\Abs}[1]{\left|#1\right|}
+\newcommand{\norm}[1]{|#1|}
+\newcommand{\NS}{\mathrm{NS}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\K}{K}
+\newcommand{\dist}{\operatorname{dist}}
+\DeclareMathOperator{\sgn}{sgn}
+\DeclareMathOperator{\Maj}{Maj}
+\renewcommand{\labelenumi}{(\roman{enumi})}
+
+\title[Noise stability of halfspaces]{Noise stability of halfspaces\\ against the Gaussian limit of majority}
+\author{Shrish Premkrishna}
+\date{} % DATE Replace with \date{Month D, YYYY} on the day of release.
+\subjclass[2020]{Primary 06E30; Secondary 60E15, 60G50, 68V20}
+\keywords{halfspace, linear threshold function, noise stability, noise sensitivity, majority, Rademacher sum, Lean}
+\thanks{Licensed under \href{https://creativecommons.org/licenses/by/4.0/}{Creative Commons Attribution 4.0 International}.}
+
+\newif\ifdraft
+\draftfalse
+
+\begin{document}
+\begin{abstract}
+Flip each bit of a uniform point of $\{-1,1\}^n$ independently with probability~$\eps$. Peres proved that the probability of a change for a halfspace is $O(\sqrt\eps)$. Shmalo obtained the sharp leading term $(2/\pi)\sqrt\eps$ with error $O(\eps^{3/5})$. For sufficiently small $\eps$ the exact limit for simple majorities gives a strict upper bound. There is an absolute $\eps_0>0$ such that for $0<\eps\le\eps_0$ every halfspace, with arbitrary weights and threshold, changes its value with probability strictly less than $\frac1\pi\arccos(1-2\eps)$. This proves Gopi's conjecture $\sum_Ar^{\abs A}\hat f(A)^2\ge\frac2\pi\arcsin r$ for all halfspaces on one interval $[r_0,1)$. For halfspaces whose normalized weights are all at most an absolute constant in magnitude the inequality holds strictly for every $0<r<1$. Neither $r_0$ nor this constant is given a value, and these results leave open the case of a large weight at intermediate correlations.
+
+Near $r=1$ the obstacle is a resonance between the weights and a lattice on the scale of the noise. The loss it causes is paid by linear tests on the ties of a nearby lattice form. The paper includes Lean proofs of the main results.
+\end{abstract}
+\maketitle
+\input{intro}
+\input{prelim}
+\input{compact}
+\input{near}
+\input{smooth}
+\input{residual}
+\input{lattice}
+\input{formal}
+\input{bib}
+\end{document}

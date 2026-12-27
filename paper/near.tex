@@ -1,0 +1,141 @@
+\section{Near correlation one: reduction to small weights}\label{sec:near}
+
+From now on $r=1-2d^2$ with $0<d\le\frac12$, so each bit is flipped with probability $\eps=d^2$. For a unit vector $a$ let
+\begin{equation}\label{eq:loss}
+ \ell(a,d)=\sum_ia_i^2\min\Bigl(1,\frac{a_i^2}{d^2}\Bigr)\in(0,1].
+\end{equation}
+
+\begin{proposition}\label{prop:rigid}
+For every $\eta>0$ there is a $d_0>0$ such that the following holds for all~$n$, every strict unit vector $a\in\R^n$ and $0<d\le d_0$. If $f(x)=\sgn(a\cdot x)$ satisfies $S_{1-2d^2}(f)\le G(1-2d^2)$, then $\abs{a_i}\le\eta$ for all~$i$ and $\ell(a,d)\le\eta$.
+\end{proposition}
+
+The treatment of a large weight follows Shmalo~\cite[Lemmas~4.2 and~4.3]{Shmalo}. Lemma~\ref{lem:loss} is a quantitative form of Shmalo's Lemma~3.3. The variant below uses the linear coefficients of the averaged sign of the flipped block to test the affine halfspace, and a pointwise cosine bound in place of a supremum to obtain a saving linear in~$\ell$.
+
+The proposition also follows from Shmalo's theorems. Along a sequence satisfying its hypothesis with $d\to0$, the lower bound $\NS_{d^2}\ge\K\arcsin d$ and~\eqref{eq:shmalo} give $\NS_{d^2}/d\to\K$. By~\cite[Theorem~1.2]{Shmalo} the weights $\abs{a_i}\ge cd$ then carry mass $o(1)$ for every $c>0$. Thus $\ell\le c^2+o(1)$, and the largest weight tends to zero.
+
+\subsection{The averaged sign of the flipped block}
+Let $I$ contain each index independently with probability $d^2$. Put $V_I(x)=\sum_{i\in I}a_ix_i$ and
+\[
+ Q(x)=\E_I\sgn(V_I(x)),\qquad q_i=\frac1d\,\hat Q(\{i\}) .
+\]
+
+\begin{lemma}\label{lem:mask}
+Let $f(x)=\sgn(a\cdot x-s)$ be without ties, $\chi_i=\hat f(\{i\})$. Then
+\begin{enumerate}
+\item $\NS_{d^2}(f)=\E fQ\le d\,\chi\cdot q+d^2$;
+\item $\abs q\le1$ and $\abs{q_i}\le d$ for all~$i$;
+\item $v\cdot q\le\frac1d\E\bigl|\sum_{i\in I}v_iX_i\bigr|$ for every vector~$v$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+The identity in (i) is due to Peres~\cite[(2.5), (2.8)]{Peres}, with two-valued signs and thresholds as in Shmalo~\cite[Lemma~2.1]{Shmalo}. Let $x^I$ be $x$ with the bits in $I$ flipped. Then $a\cdot x-a\cdot x^I=2V_I(x)$. So if $f(x)\ne f(x^I)$, then $\sgn V_I(x)=f(x)$, and in all cases
+\[
+ 1-f(x)f(x^I)=\bigl(f(x)-f(x^I)\bigr)\sgn V_I(x).
+\]
+The substitution $x\mapsto x^I$ changes the sign of $V_I$. So the mean of the right-hand side over the cube is $2\E f\sgn V_I$, and $\NS=\E fQ$.
+
+The coefficient of $\sgn V_I$ at $A$ vanishes unless $\emptyset\ne A\subseteq I$. Hence $\abs{\hat Q(\{i\})}\le\Pr(i\in I)=d^2$, and by Cauchy--Schwarz
+\[
+ \sum_{\abs A\ge k}\hat Q(A)^2\le\sum_{\abs A\ge k}\Pr(A\subseteq I)\,\E_I\,\widehat{\sgn V_I}(A)^2\le d^{2k}.
+\]
+For $k=1$ this is $\abs q\le1$. For $k=2$ it bounds the part of $\E fQ=\sum_A\hat f(A)\hat Q(A)$ of degree at least two by $d^2$. Finally $\sum_iv_i\hat Q(\{i\})=\E_I\E\sgn(V_I)\sum_{i\in I}v_iX_i$.
+\end{proof}
+
+The gain is in (ii). As $\abs{\chi_i}\le1$, any set $H$ of indices contributes at most $\abs Hd$ to $\chi\cdot q$. Thus the cost in noise sensitivity is at most $\abs H d^2$. For the related operation of suppressing the flips on $H$, Shmalo~\cite[Lemma~4.1]{Shmalo} gives the sharper bound $d^2\sqrt{\abs H}$.
+
+\subsection{Small weights}
+\begin{lemma}\label{lem:affine}
+Let $\abs a=1$, $\abs{a_i}\le h\le\frac12$, $s\in\R$, $\chi_i=\E\sgn(a\cdot X-s)X_i$. Then $\abs{\chi-2\varphi(s)a}\le4200h$.
+\end{lemma}
+
+\begin{proof}
+We test with $v$, $\abs v=1$. For $z=a+hv$ and $z=a$ we have $\E\sgn(a\cdot X-s)(z\cdot X-s)\le\E\abs{z\cdot X-s}$, with equality for $z=a$. By~\eqref{eq:mean} the right-hand side is $\E\bigl||z|g-s\bigr|$ up to $O(\norm z_4^4)=O(h^2)$, since $\norm{a}_4^4\le h^2$ and $\norm{hv}_4^4\le h^4$. As a function of the length $\abs z$ this has derivative $2\varphi(s)$ at~$1$ and a bounded second derivative, and $\abs z=1+h\,a\cdot v+O(h^2)$. So $h\,\chi\cdot v\le2\varphi(s)h\,a\cdot v+O(h^2)$.
+\end{proof}
+
+\begin{lemma}\label{lem:loss}
+There is an absolute $c_0>0$ such that for $\abs a=1$ and $0<d\le\frac12$
+\[
+ \frac1d\,\E\Bigl|\sum_{i\in I}a_iX_i\Bigr|\le\kappa(1+2d^2)-c_0\,\ell(a,d).
+\]
+\end{lemma}
+
+Shmalo~\cite[Lemma~3.3]{Shmalo} characterizes convergence of the left side to $\kappa$ by vanishing mass above every scale $cd$ as $d\to0$. The quantitative bound here uses the same characteristic function estimate on $[1,2]$.
+
+\begin{proof}
+Put
+\begin{equation}\label{eq:J}
+ R_4(y)=\cos y-1+\frac{y^2}2,\qquad J(z)=d^2\sum_iR_4\Bigl(\frac{za_i}d\Bigr).
+\end{equation}
+Then $R_4(y)\ge\frac1{100}\min(y^2,y^4)$, so that $J\ge0$ and $J(z)\ge\frac1{100}\ell$ for $z\ge1$. The characteristic function of $\frac1d\sum_{i\in I}a_iX_i$ is $\prod(1-u_i)$ with $u_i=d^2(1-\cos(za_i/d))\le2d^2$ and $\sum u_i=\frac{z^2}2-J(z)$. From $1-u\ge e^{-(1+4d^2)u}$ on this range we get
+\[
+ \prod_i(1-u_i)\ge e^{-z^2/2}\bigl(1+J(z)-2d^2z^2\bigr).
+\]
+We insert this into $\E\abs Y=\K\int_0^\infty(1-\E\cos(zY))z^{-2}dz$. The Gaussian terms give $\kappa$ and $2d^2\kappa$, and $J$ on $[1,2]$ gives the saving.
+\end{proof}
+
+\subsection{Outside a head}
+Let $a$ be strict, $f=\sgn(a\cdot x)$. For a set $H$ of indices write $a=a_H+t$, where $t$ is the part outside $H$, let $\tau_0=\abs t$, and let $v$ be the part of $q$ outside~$H$. By Lemma~\ref{lem:mask} and independence
+\begin{equation}\label{eq:head}
+ \frac{\NS_{d^2}(f)}d\le d+\abs Hd+\E_Y\Psi(a_H\cdot Y),\qquad\Psi(c)=\E\sgn(c+t\cdot X)\,(v\cdot X),
+\end{equation}
+where $Y$ is an independent uniform point. We estimate $\Psi$ in two ways. First, for every $\omega>0$,
+\begin{equation}\label{eq:window}
+ \Psi(c)\le\one_{\abs c\le\omega}+\frac{2\tau_0}\omega .
+\end{equation}
+For $\abs c>\omega$ one may subtract $\sgn c$ because of $\E v\cdot X=0$, and $\abs{\sgn(c+y)-\sgn c}\le2\abs y/\abs c$. Second, if $\tau_0>0$ and $\abs{t_i}\le\tau\tau_0$ for all~$i$ with $\tau\le\frac12$, then
+\begin{equation}\label{eq:rest}
+ \Psi(c)\le\K(1+2d^2)e^{-c^2/(2\tau_0^2)}+4200\tau .
+\end{equation}
+This follows from Lemma~\ref{lem:affine} for $t/\tau_0$ and the threshold $-c/\tau_0$, because $2\varphi(s)=\kappa e^{-s^2/2}$ and by Lemmas~\ref{lem:mask}(iii) and~\ref{lem:loss} $\frac1{\tau_0}t\cdot v=\frac1{\tau_0}t\cdot q\le\kappa(1+2d^2)$.
+
+\begin{proof}[Proof of Proposition~\ref{prop:rigid}]
+Since $1-2d^2\le\cos2d$, the hypothesis gives $\NS_{d^2}(f)\ge\K\arcsin d\ge\K d$.
+
+\emph{No large weight.} Following Shmalo~\cite[Lemmas~4.2 and~4.3]{Shmalo}, suppose $\abs{a_{i_0}}>\eta$. A flip of $Y_{i_0}$ moves $a_H\cdot Y$ by more than $2\eta$, if $i_0\in H$. So of the two values at most one lies in $[-\eta,\eta]$, and
+\[
+ \Pr(\abs{a_H\cdot Y}\le\eta)\le\tfrac12,\qquad\E e^{-(a_H\cdot Y)^2/(2\tau_0^2)}\le\tfrac12(1+e^{-\eta^2/2}).
+\]
+Put $\gamma=\frac\K2(1-e^{-\eta^2/2})$, choose $\tau\le\frac12$ with $4200\tau\le\gamma/4$, and $N$ with $(1-\tau^2)^{N/2}\le\eta/40$. We build $H$ from $\{i_0\}$: as long as some $i\notin H$ has $\abs{a_i}>\tau\tau_0$, we put it into~$H$. Each step multiplies $\tau_0^2$ by at most $1-\tau^2$. So for some $\abs H\le N+1$ either all weights outside are at most $\tau\tau_0$ with $\tau_0>0$, or $\tau_0\le\eta/40$. In the first case \eqref{eq:head} and~\eqref{eq:rest} give
+\[
+ \frac{\NS}d\le(N+2)d+2d^2+\K-\gamma+\frac\gamma4 ,
+\]
+in the second \eqref{eq:head} and~\eqref{eq:window} with $\omega=\eta$ give $\NS/d\le(N+2)d+\frac12+\frac1{20}$. Both are less than $\K=0.636\ldots$ for $d\le d_1(\eta)$, a contradiction.
+
+\emph{Small loss.} Let $\eta'\le\eta$ and $d\le d_1(\eta')$. Then all $\abs{a_i}\le\eta'$. Take $H=\emptyset$ and keep the loss in Lemma~\ref{lem:loss}:
+\begin{equation}\label{eq:small}
+ \K\le\frac{\NS}d\le d+\kappa\bigl(\kappa(1+2d^2)-c_0\ell\bigr)+4200\eta' .
+\end{equation}
+So $\ell\lesssim d+\eta'$, which is at most~$\eta$ for suitable $\eta'$ and~$d$.
+\end{proof}
+
+\begin{corollary}[sharp constant in Peres' theorem]\label{cor:peres}
+For every $\eta>0$ there is an $\eps_1>0$ such that $\NS_\eps(f)\le(\frac2\pi+\eta)\sqrt\eps$ for every halfspace and $0<\eps\le\eps_1$.
+\end{corollary}
+
+\begin{proof}
+By Lemma~\ref{lem:lift} we may take a strict $a$ and $s=0$. If some weight exceeds a small $\eta'$, the first part of the proof gives $\NS<\K d$ for small~$d$, and otherwise~\eqref{eq:small} gives the bound.
+\end{proof}
+
+This is contained in~\eqref{eq:shmalo} and in Schlesinger's theorem, which have rates. We include it because it costs nothing here.
+
+\subsection{The sequence of counterexamples}\label{sec:sequence}
+Suppose Theorem~\ref{thm:near} is false. By Lemma~\ref{lem:lift} and Proposition~\ref{prop:rigid} there are strict unit vectors $a^{(m)}$ in $\R^{n_m}$ and $d_m\to0$ with
+\begin{equation}\label{eq:fail}
+ S_{r_m}(f_m)\le G(r_m),\quad r_m=1-2d_m^2,\qquad\max_i\abs{a^{(m)}_i}\le h_m\to0,\qquad\ell_m=\ell(a^{(m)},d_m)\to0 .
+\end{equation}
+In the remaining sections we fix such a sequence, pass to subsequences and derive a contradiction. No relation between the rates of $h_m$, $d_m$ and $\ell_m$ is assumed. We omit the index~$m$, and $o(\cdot)$ refers to $m\to\infty$. We write $S=a\cdot X$, $f=\sgn S$, $p=1-d^2$, $\beta=\sum a_i^4$ and
+\[
+ b=d\sqrt\ell,\qquad\mathcal L=\bigl\{i:\abs{a_i}\le d\ell^{1/4}\bigr\},\qquad L=\sum_{i\in\mathcal L}a_i^4 .
+\]
+The scale on which we work is $d\ell=b^2/d$.
+
+\begin{lemma}\label{lem:split}
+We have $\beta\le(d^2+h^2)\ell=o(\ell)$ and $L\le b^2$. The weights $\abs{a_i}\le2b$ carry at least the mass $\frac34-\ell$, and $\sum_{i\in\mathcal L}a_i^2\ge1-\sqrt\ell-\ell$.
+\end{lemma}
+
+\begin{proof}
+$a_i^4\le(d^2+a_i^2)\,a_i^2\min(1,a_i^2/d^2)$, and $a_i^4\le d^2\cdot a_i^4/d^2$ on~$\mathcal L$. The weights with $\abs{a_i}>c$ have total mass at most $(1+d^2/c^2)\ell$. Take $c=2b$ and $c=d\ell^{1/4}$.
+\end{proof}
+
+By the lemma, Lemma~\ref{lem:conc} may be applied with $c=b$ and with $c=d$, for large~$m$.

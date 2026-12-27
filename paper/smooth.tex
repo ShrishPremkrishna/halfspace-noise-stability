@@ -1,0 +1,139 @@
+\section{The smoothed sign}\label{sec:smooth}
+
+\subsection{Idea}
+We split $f=\sgn S$ into a smooth function of $S$ and a rest that lives on $\abs S\lesssim b$. The scale $b=d\sqrt\ell$ lies between two others. It is smaller than~$d$, the size of the change of~$S$ under the noise, so the smooth part still sees nearly all the instability. By Lemma~\ref{lem:split} the weights up to $2b$ carry most of the mass, so $S$ is spread out on this scale, and its characteristic function is damped on frequencies up to a small multiple of~$1/b$. If the smoothed sign has no higher frequencies, all comparisons with the normal law are comparisons of characteristic functions.
+
+\subsection{The cutoff}
+We fix a real even smooth function $\psi$, equal to $1$ near $0$ and zero off $[-\frac1{100},\frac1{100}]$, and let $k$ be its inverse Fourier transform, $\psi(t)=\int k(x)e^{-itx}dx$. The function $k$ is even and rapidly decreasing, $\int k=1$ and $\int x^jk(x)\,dx=0$ for all $j\ge1$. It changes its sign. Put
+\[
+ G_1(x)=\int\sgn(x-y)k(y)\,dy,\qquad D_1=\sgn-G_1,\qquad \widetilde f=G_1(S/b),\qquad \Delta=f-\widetilde f=D_1(S/b).
+\]
+Then $G_1'=2k$, the function $D_1$ is odd and rapidly decreasing,
+\begin{equation}\label{eq:sine}
+ G_1(x/b)=\K\int_0^\infty\psi(bt)\,\frac{\sin(tx)}t\,dt,\qquad\int_{\R}xD_1(x)\,dx=0 .
+\end{equation}
+The last identity follows by partial integration from $\int x^2k=0$. It will be responsible for the absence of a loss without resonance. The decomposition of the stability is
+\begin{equation}\label{eq:decomp}
+ S_r(f)=S_r(\widetilde f)+2\,\E\Delta\,T_r\widetilde f+S_r(\Delta).
+\end{equation}
+
+\begin{proposition}\label{prop:smooth}
+With $J$ from~\eqref{eq:J},
+\begin{equation}\label{eq:smooth}
+ S_r(\widetilde f)-G(r)=2\kappa\K\,d\int_0^\infty e^{-z^2/2}J(z)\,\frac{dz}{z^2}+o(d\ell).
+\end{equation}
+In particular there is an absolute $c_1>0$ with
+\begin{equation}\label{eq:saving}
+ S_r(\widetilde f)-G(r)\ge c_1d\ell-o(d\ell),\qquad S_r(\widetilde f)-G(r)\ge\frac{\K L}{12d}-o(d\ell).
+\end{equation}
+\end{proposition}
+
+The integral is the saving of Lemma~\ref{lem:loss}. The proof occupies the rest of this section. The second bound in~\eqref{eq:saving} has the sharp constant for lattices, which we need in Section~\ref{sec:round}.
+
+\begin{proof}[Proof of~\eqref{eq:saving} from~\eqref{eq:smooth}]
+For the first bound use $J\ge\frac1{100}\ell$ on $[1,2]$. For the second keep in $J$ only the indices in~$\mathcal L$ and use $R_4(y)\ge\frac{y^4}{24}-\frac{y^6}{720}$. As $a_i^2\le d^2\sqrt\ell$ on~$\mathcal L$,
+\[
+ J(z)\ge\frac L{d^2}\Bigl(\frac{z^4}{24}-\sqrt\ell\,\frac{z^6}{720}\Bigr).
+\]
+Now $\int_0^\infty z^2e^{-z^2/2}dz=\sqrt{\pi/2}=1/\kappa$ and $L/d\le d\ell$.
+\end{proof}
+
+\subsection{Conditioning on the flipped set}
+Put $U_I=\sum_{i\notin I}a_iX_i$, $V_I=\sum_{i\in I}a_iX_i$, $q_I=\sum_{i\in I}a_i^2$, and
+\[
+ P(u,v)=G_1\Bigl(\frac{u+v}b\Bigr)G_1\Bigl(\frac{u-v}b\Bigr).
+\]
+Then $S_r(\widetilde f)=\E P(U_I,V_I)$, where $I$ is random as in Section~\ref{sec:near}, because $S$ and the sum after the flips are $U_I\pm V_I$. Given $I$, the variables $U_I$ and $V_I$ are independent, with variances $1-q_I$ and~$q_I$. Independence of the flips gives, with $p=1-d^2$,
+\begin{equation}\label{eq:var}
+ \E q_I=d^2,\qquad\E(q_I-d^2)^2=d^2p\beta .
+\end{equation}
+We replace first $U_I$, then $V_I$ by normal variables. Finally we compare with~$G(r)$.
+
+\subsection{The bits that are not flipped}
+\begin{lemma}\label{lem:slice}
+For fixed $v$ the function $u\mapsto P(u,v)-1$ is even, its integral norm is at most $C(b+\abs v)$, and its Fourier transform vanishes for $b\abs t>\frac1{50}$.
+\end{lemma}
+
+\begin{proof}
+For $b\to0$ the function $P(\cdot,v)-1$ is $-2$ on $\abs u<\abs v$ and $0$ outside. The difference is bounded by rapidly decreasing functions of $(u\pm v)/b$. Multiply the two representations~\eqref{eq:sine} for the support. This is done with a cutoff at $t=0$, which is removed by dominated convergence.
+\end{proof}
+
+On $b\abs t\le\frac1{50}$ we compare characteristic functions. If $q_I\le\frac18$, the weights up to $2b$ outside $I$ carry mass at least~$\frac12$, for large~$m$, also after the removal of one of them. Telescoping with $\abs{\cos y-e^{-y^2/2}}\lesssim y^4$ gives
+\[
+ \Bigl|\prod_{i\notin I}\cos(ta_i)-e^{-(1-q_I)t^2/2}\Bigr|\lesssim\beta t^4e^{-ct^2}.
+\]
+By Lemma~\ref{lem:slice} the replacement of $U_I$ by a normal variable costs at most $C\beta(b+\abs{V_I})$, which in the mean is $O(\beta d)=o(d\ell)$. The event $q_I>\frac18$ has probability $O(d^2\beta)$ by~\eqref{eq:var} and is negligible.
+
+The variance $1-q_I$ of the normal variable depends on $I$. For a variance $w$ let $F_w(v)=\E P(\sqrt w\,g,v)$. The first two derivatives in $w$ are bounded near $w=1$. By~\eqref{eq:var} the Taylor expansion at $w=p$ gives, up to $O(d^2\beta)$,
+\begin{equation}\label{eq:linearized}
+ S_r(\widetilde f)=\E F_p(V_I)-\E(q_I-d^2)\,\partial_wF_w(V_I)\big|_{w=p}+o(d\ell).
+\end{equation}
+
+\subsection{The spectrum of the averaged function}
+Since $P(u,v)=-P(v,u)$, Lemma~\ref{lem:slice} gives also that $F_p+1$ and $\partial_wF_w|_{w=p}$ are functions of $v$ with Fourier transforms supported on $b\abs t\le\frac1{50}$.
+
+\begin{lemma}\label{lem:spectrum}
+Let $\alpha_0$ and $\alpha_1$ be the Fourier transforms of $F_p+1$ and of $\partial_wF_w|_{w=p}$. Then $t^2\alpha_0(t)$ and $t^2\alpha_1(t)$ are bounded by an absolute constant. For every fixed $z>0$
+\[
+ \Bigl(\frac zd\Bigr)^2\alpha_0\Bigl(\frac zd\Bigr)\longrightarrow4\kappa .
+\]
+\end{lemma}
+
+\begin{proof}
+For the sharp sign, that is for $b\to0$, the function $F_p(v)+1$ is $2\Pr(\sqrt p\abs g>\abs v)$. It has a corner at $0$, in which the derivative jumps by $-8\varphi(0)/\sqrt p$. A corner gives the decay $t^{-2}$, here with the constant $8\varphi(0)=4\kappa$. We must see that the smoothing does not disturb this, uniformly in~$b$.
+
+Let $\sigma_v(t)=\int(P(u,v)-1)\cos(tu)\,du$ be the transform in Lemma~\ref{lem:slice}. From $P(u,v)=-P(v,u)$ we get
+\[
+ F_p(v)+1=-\int\bigl(P(v,\sqrt px)-1\bigr)\varphi(x)\,dx,\qquad\alpha_0(t)=-\int\sigma_{\sqrt px}(t)\,\varphi(x)\,dx .
+\]
+\emph{First integration by parts.} The derivative $\partial_uP$ has two parts, in which one of the two factors $G_1$ is replaced by $\frac2bk$. They are exchanged by $u\mapsto-u$, up to the sign. With $u=v+by$ in one of them,
+\[
+ t\,\sigma_v(t)=-\int\partial_uP(u,v)\sin(tu)\,du=-4\int k(y)\,G_1\Bigl(y+\frac{2v}b\Bigr)\sin\bigl(t(by+v)\bigr)\,dy .
+\]
+Hence $t\alpha_0(t)=4\int k(y)\,\omega_t(y)\,dy$ with
+\[
+ \omega_t(y)=\int G_1\Bigl(y+\frac{2\sqrt px}b\Bigr)\sin\bigl(t(by+\sqrt px)\bigr)\varphi(x)\,dx .
+\]
+\emph{Second integration by parts,} now in~$x$. We substitute $z=y+2\sqrt px/b$ in the term with the derivative of~$G_1$:
+\begin{align}
+ t\sqrt p\,\omega_t(y)&=2\int k(z)\,\varphi\Bigl(\frac{b(z-y)}{2\sqrt p}\Bigr)\cos\Bigl(\frac{tb(z+y)}2\Bigr)dz\notag\\
+ &\quad-\int G_1\Bigl(y+\frac{2\sqrt px}b\Bigr)\cos\bigl(t(by+\sqrt px)\bigr)\,x\varphi(x)\,dx .\label{eq:wave}
+\end{align}
+Both terms are bounded by absolute constants, and $p\ge\frac12$. This proves the bound for $t^2\alpha_0(t)$. For $\alpha_1$ note that
+\[
+ \partial_wF_w(v)=\frac1{2w}\int P(\sqrt wx,v)\,\varphi''(x)\,dx .
+\]
+The proof is the same with $\varphi''/(2p)$ in place of~$\varphi$.
+
+\emph{The limit.} Let $t=z_0/d$ with fixed $z_0>0$. Since $b/d\to0$, $tb\to0$. For fixed $y$ the first term of~\eqref{eq:wave} tends to $2\varphi(0)\int k=\kappa$. The second term has the same form as $\omega_t$, with $x\varphi$ in place of $\varphi$ and the cosine in place of the sine. One more integration by parts of the same kind shows that it is $O(1/t)=O(d)$. So $t\sqrt p\,\omega_t(y)\to\kappa$ for every~$y$, boundedly, and
+\[
+ t^2\alpha_0(t)=\frac4{\sqrt p}\int k(y)\,t\sqrt p\,\omega_t(y)\,dy\longrightarrow4\kappa .\qedhere
+\]
+\end{proof}
+
+\emph{The correction for the variance.} By independence
+\[
+ \E(q_I-d^2)\cos(tV_I)=\sum_ia_i^2\,d^2p\,(\cos(ta_i)-1)\prod_{j\ne i}\bigl(1-d^2(1-\cos ta_j)\bigr).
+\]
+For $b\abs t\le\frac1{50}$ this is at most $d^2\beta t^2e^{-d^2t^2/16}$ in absolute value, by $1-\cos y\le y^2/2$ and the damping from the weights up to~$2b$. We integrate it against $\alpha_1$, which is $O(t^{-2})$. The second term in~\eqref{eq:linearized} is $O(d\beta)=o(d\ell)$.
+
+\subsection{The flipped bits}
+It remains to compare $\E F_p(V_I)$ with $\E F_p(dg)$. In terms of the characteristic function of Lemma~\ref{lem:loss} and with $t=z/d$,
+\[
+ \E F_p(V_I)-\E F_p(dg)=\frac d\pi\int_0^{d/(50b)}\Bigl(\frac zd\Bigr)^2\alpha_0\Bigl(\frac zd\Bigr)\Bigl(\prod_i(1-u_i)-e^{-z^2/2}\Bigr)\frac{dz}{z^2} .
+\]
+On this range the light weights give $\sum u_i\gtrsim z^2$, and $\sum u_i^2\le\frac14\beta z^4$, $0\le J(z)\lesssim\ell(z^2+z^4)$. The expansion of the logarithm and of the exponential function yields
+\[
+ \prod_i(1-u_i)=e^{-z^2/2}(1+J(z))+O\Bigl(e^{-cz^2}\bigl(\beta z^4+\ell^2(z^2+z^4)^2\bigr)\Bigr).
+\]
+The error contributes $O(d(\beta+\ell^2))=o(d\ell)$. In the main term $J/\ell$ is dominated by $z^2+z^4$. By Lemma~\ref{lem:spectrum} and dominated convergence it equals
+\[
+ \frac{4\kappa}\pi\,d\int_0^\infty e^{-z^2/2}J(z)\frac{dz}{z^2}+o(d\ell),\qquad\frac{4\kappa}\pi=2\kappa\K .
+\]
+
+\subsection{The Gaussian value}
+Finally $\E F_p(dg)=\E G_1(g_1/b)G_1(g_2/b)$ for standard normal variables $g_1,g_2$ of correlation $p-d^2=r$. We show that this is $G(r)+O(b^4/d^3)=G(r)+O(d\ell^2)$. We exchange the two signs for the smoothed signs one after the other. In each step the sign is tested against the conditional mean $\theta(x)$ of the other factor. It is a smooth odd function with third derivative $O(d^{-3})$. Subtract from $\theta$ its linear part at $0$. Then
+\[
+ \E D_1(g_1/b)\theta(g_1)=\theta'(0)\,\E g_1D_1(g_1/b)+O(d^{-3})\,\E\abs{g_1}^3\abs{D_1(g_1/b)} .
+\]
+The second term is $O(b^4/d^3)$. In the first, $\theta'(0)=O(1/d)$, and by the second identity in~\eqref{eq:sine} only the variation of the normal density matters, so that $\E g_1D_1(g_1/b)=O(b^4)$. This completes the proof of Proposition~\ref{prop:smooth}.\qed

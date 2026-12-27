@@ -1,0 +1,80 @@
+\section{The rest of the sign}\label{sec:residual}
+
+The function $\Delta=D_1(S/b)$ is of size one on $\abs S\lesssim b$ and rapidly decreasing outside. So all its moments are of order $b$. More precisely, Lemma~\ref{lem:conc} with $c=b$ gives for all fixed $j$, $M$ and vectors $v$ with $\abs v^2\le M$
+\begin{equation}\label{eq:moments}
+ \E\abs\Delta\Bigl(1+\Bigl|\frac Sb\Bigr|^j\Bigr)e^{\abs{v\cdot X}}\le C_{j,M}\,b .
+\end{equation}
+
+\subsection{The cross term}
+
+\begin{proposition}\label{prop:cross}
+$\displaystyle 2\,\E\Delta\,T_r\widetilde f=\frac\kappa d\,\E\Delta S+O\bigl(d\ell(\sqrt\ell+d+\ell)\bigr)$.
+\end{proposition}
+
+The idea is that $T_r\widetilde f$ is a smooth function of $S$ on the scale~$d$, close to $H_r(S)$ with slope $\kappa/(2d)$ at zero. On the support of $\Delta$ only this slope counts. The next lemma makes this precise for a single frequency.
+
+\begin{lemma}\label{lem:polar}
+Let $\rho=1-2e$, $0\le e\le\frac18$. There are $M(t)\ge0$ and $\Theta(t)\in\R^n$ with
+\[
+ T_\rho\sin(tS)=M(t)\sin(\Theta(t)\cdot X),\qquad T_\rho\cos(tS)=M(t)\cos(\Theta(t)\cdot X).
+\]
+For $e\le d^2$ and $\Lambda(t)=\prod_i\exp\bigl(-2e(1-e)\sin^2(ta_i)\bigr)$ we have $M(t)\le\Lambda(t)$ and
+\begin{align*}
+ \bigl|M(t)-e^{-2e(1-e)t^2}\bigr|&\le4\bigl((dt)^2+(dt)^4\bigr)\,\ell\,\Lambda(t),\\
+ \abs{\Theta(t)-\rho ta}^2&\le64\bigl((dt)^2+(dt)^6\bigr)\,d^2\ell .
+\end{align*}
+\end{lemma}
+
+\begin{proof}
+For one bit $T_\rho e^{iyx}=\cos y+i\rho x\sin y$. This has modulus $\bigl(1-4e(1-e)\sin^2y\bigr)^{1/2}$ and argument $x\vartheta(y)$ with an odd function~$\vartheta$. So a product of such factors has the asserted form with $\Theta_i=\vartheta(ta_i)$. The modulus differs from $e^{-2e(1-e)y^2}$ by at most $4e\min(y^2,y^4)e^{-2e(1-e)\sin^2y}$, and
+\[
+ \vartheta'(y)-\rho=\frac{4e(1-e)\rho\sin^2y}{1-4e(1-e)\sin^2y},\qquad\text{so }\abs{\vartheta(y)-\rho y}\le8e\min(1,y^2)\abs y .
+\]
+Put $y=ta_i$ and sum over $i$, separately over $\abs{a_i}\le d$ and $\abs{a_i}>d$. Both sums are controlled by~$\ell$.
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{prop:cross}]
+We insert~\eqref{eq:sine} and use the lemma with $e=d^2$. On $b\abs t\le\frac1{100}$ we have $\Lambda(t)\le e^{-(dt)^2/5}$ by the weights up to~$2b$. The replacement of $M(t)\sin(\Theta\cdot X)$ by $e^{-2d^2pt^2}r\,tS$ costs, after multiplication by $\Delta$ and in the mean, by~\eqref{eq:moments}: a constant times $b\ell\,\abs t\,b$ for the modulus, $b\cdot d\sqrt\ell=b^2$ for the phase, and $\abs t^3b^4$ for the sine, each with a polynomial in $dt$. We divide by $t$ and integrate over $z=dt$ with the weight $e^{-z^2/10}$. The errors add up to $O(d\ell(\sqrt\ell+d+\ell))$. The main term is
+\[
+ 2\K\,r\,\E\Delta S\int_0^\infty e^{-2d^2pt^2}dt=\frac{\kappa r}{d\sqrt p}\,\E\Delta S=\frac\kappa d\,\E\Delta S+O(db^2).
+\]
+The extension of the integral beyond the support of $\psi(bt)$ costs $O(be^{-c/\ell})$.
+\end{proof}
+
+\subsection{Linear tests}\label{sec:tests}
+The last term $S_r(\Delta)$ of~\eqref{eq:decomp} is not negative. In the exceptional cases of Section~\ref{sec:round} we need lower bounds for it with exact constants.
+
+\begin{proposition}\label{prop:tests}
+Let $v,w\in\R^n$ depend on $m$, with $\abs v,\abs w\to1$, $v\cdot w\to0$, $v\cdot a\to0$ and $w\cdot a\to0$. Then
+\[
+ S_r(\Delta)\ge\frac{(\E\Delta\,v\cdot X)^2+(\E\Delta\,w\cdot X)^2}{2d}-o(d\ell).
+\]
+The bound with only one of the two terms also holds.
+\end{proposition}
+
+The noise maps $\Delta$ to a function on the scale $d$ in~$S$. We test with a linear form times a Gaussian bump on this scale.
+
+\begin{proof}
+Let $\abs y\le C$, $y\cdot a\to0$, $Y=y\cdot X$ and $g_*=Y\,e^{-S^2/(4d^2)}$. By~\eqref{eq:square}
+\begin{equation}\label{eq:test}
+ S_r(\Delta)\ge2\sqrt\ell\,\E\Delta\,T_{\sqrt r}g_*-\ell\,\E g_*^2 .
+\end{equation}
+
+\emph{The norm.} We claim $\E g_*^2\le d(\abs y^2+o(1))$. We have
+\[
+ \E Y^2e^{-S^2/(2d^2)}=\frac d{\sqrt{2\pi}}\int_{\R}e^{-(dt)^2/2}\,\E Y^2\cos(tS)\,dt .
+\]
+Here $\E Y^2\cos(tS)=\abs y^2\prod_k\cos(ta_k)-\sum_{i\ne j}y_iy_j\sin(ta_i)\sin(ta_j)\prod_{k\ne i,j}\cos(ta_k)$. For fixed $t$ the product tends to $e^{-t^2/2}$, and the sum tends to~$0$, because it is $\bigl(\sum_iy_i\tan(ta_i)\bigr)^2$ times the product, up to $o(1)$, and $y\cdot a\to0$. Moreover the whole expression is at most $C(1+t^2)\exp(-\frac12\sum_k\sin^2(ta_k))$. This is integrable on $b\abs t\le\frac12$ with a uniform majorant. To restrict the integral to such $t$, we replace the function $e^{-x^2/2}$ before by its convolution with $k(\cdot/\zeta)/\zeta$, $\zeta>0$ fixed. The spectrum becomes compact on the scale $1/d$, which is far below $1/b$. The error is at most $C\zeta/(1+x^2)$, and by Lemma~\ref{lem:conc} with $c=d$ it changes the mean by $O(\zeta d)$. Now let $m\to\infty$ and then $\zeta\to0$.
+
+\emph{The scalar product.} We claim $\E\Delta T_{\sqrt r}g_*=\frac1{\sqrt2}\E\Delta Y+o(b)$. Under $T_{\sqrt r}$ the form $Y$ changes by a random variable of second moment $\lesssim d^2+d^4Y^2$ given~$X$. So by~\eqref{eq:moments} we may take $Y$ out of the operator at the cost $O(db)$. The bump is
+\[
+ e^{-S^2/(4d^2)}=\frac d{\sqrt\pi}\int_\R e^{-d^2t^2}\cos(tS)\,dt .
+\]
+We apply Lemma~\ref{lem:polar} with $1-2e=\sqrt r$, that is $2e(1-e)=d^2$. In the same way as for the cross term, $T_{\sqrt r}\cos(tS)$ may be replaced on the support of $\Delta$ by $e^{-d^2t^2}$, with a total error $O(b(\sqrt\ell+d+\ell))$. What remains is $\frac d{\sqrt\pi}\int e^{-2d^2t^2}dt=\frac1{\sqrt2}$.
+
+\emph{Conclusion.} From~\eqref{eq:test} we get for all such $y$
+\[
+ S_r(\Delta)\ge\sqrt{2\ell}\;\E\Delta\,(y\cdot X)-d\ell\abs y^2-o(d\ell).
+\]
+Put $y=\mu v+\nu w$ with $\mu=\E\Delta\,(v\cdot X)/(\sqrt2\,b)$ and $\nu$ correspondingly. These numbers are bounded by~\eqref{eq:moments}. The right-hand side is $d\ell(\mu^2+\nu^2)-o(d\ell)$, as claimed.
+\end{proof}

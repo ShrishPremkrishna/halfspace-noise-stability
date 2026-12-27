@@ -1,0 +1,197 @@
+\section{Resonance}\label{sec:lattice}
+
+By~\eqref{eq:decomp}, Propositions~\ref{prop:smooth} and~\ref{prop:cross} and $S_r(\Delta)\ge0$, a sequence~\eqref{eq:fail} satisfies
+\begin{equation}\label{eq:needed}
+ \frac\kappa d\,\E\Delta S\le-c_1d\ell+o(d\ell).
+\end{equation}
+So $\E\Delta S$ must be negative and of order $b^2$. If $S/b$ had a smooth density near zero, then by the second identity in~\eqref{eq:sine} $\E\Delta S$ would be $o(b^2)$. We conclude that $S$ is concentrated near an arithmetic progression with spacing of order~$b$.
+
+The plan of Proposition~\ref{prop:lattice} follows Ky and Dang~\cite[Technical Supplement, Section~III.4]{KD} and Eriksson~\cite[Theorem~3 and its proof]{Er2}. In the expansions of the first absolute moment and the positive part, the limiting resonant frequencies form a discrete group. At the first positive resonance, a bounded shift of the frequency makes the rounding error perpendicular to the normal. The parity and the periodic quadratic function of that error in Proposition~\ref{prop:balance} also occur in those expansions. The second projection, which breaks the ties of the first form, is the device of Eriksson~\cite[Lemmas~4 and~5]{Er3}, also used in~\cite{P1}. Here the scale is $b=d\sqrt\ell$. The fourth sum over the light weights satisfies $L\le b^2$, while the full fourth sum need not satisfy this bound, and the loss from rounding must be compared with the stability $S_r(\Delta)$.
+
+\subsection{Extraction of the lattice}
+For $t\in\R$ let $\mathcal D(t)$ be the distance of $ta$ to $\pi\Z^n$. Then $\abs{\E e^{itS}}=\prod\abs{\cos(ta_i)}\le e^{-\mathcal D(t)^2/2}$. For $2b\abs t\le1$ the weights up to $2b$ do not reach the next lattice point, and
+\begin{equation}\label{eq:near0}
+ \mathcal D(t)\ge\tfrac12\abs t .
+\end{equation}
+
+\begin{proposition}\label{prop:lattice}
+After passing to a subsequence of~\eqref{eq:fail} we have
+\[
+ a=\rho(k+w),\qquad k\in\Z^n,\quad w\perp a,\quad\abs{w_i}\le\tfrac12,\quad\abs w\le C,\quad\frac\rho b\to\tau_*\in(0,1],
+\]
+with $\rho\abs k\to1$. The parity of $\sum k_i$ is constant, and for each $c>0$
+\begin{equation}\label{eq:sep}
+ \limsup_{m\to\infty}\int_{T\le\abs t\le\pi/\rho-T}e^{-c\mathcal D(t)^2}dt\longrightarrow0\qquad(T\to\infty).
+\end{equation}
+Moreover $L\ge(1-o(1))\rho^2$.
+\end{proposition}
+
+\begin{proof}
+\emph{There is a resonance.} The Fourier transform of $xD_1(x)$ is continuous, vanishes at $0$ and equals $-2/t^2$ for $\abs t\ge\frac1{100}$. So $\E\Delta S/b^2=\frac1\pi\int_0^\infty\omega(bt)\prod\cos(ta_i)\,dt$ with an $\omega$ that is $O((1+t^2)^{-1})$ and has $\omega(0)=0$. For any interval $I$ of length $1/(2b)$ and $c>0$,
+\[
+ \int_I e^{-c\mathcal D(t)^2}\,dt\le C_c,\qquad
+ \int_{I\cap\{\mathcal D>R\}}e^{-c\mathcal D(t)^2}\,dt
+ \le C_{c/2}e^{-cR^2/2}\qquad(R\ge0).
+\]
+Indeed, $\mathcal D$ is subadditive and even. Two points of $I$ with $\mathcal D\le j+1$ differ by at most $4(j+1)$ by~\eqref{eq:near0}. Summing over $j\le\mathcal D<j+1$ gives the first bound, and factoring off half the exponential gives the second.
+
+Suppose that for all fixed $M,R$ and large $m$ we have $\mathcal D(t)>R$ for $1\le2bt\le M$. On each interval $j\le2bt\le j+1$ the first bound and the decay of $\omega$ give a contribution $O((1+j^2)^{-1})$. Thus the part $2bt>M$ costs $O(1/M)$ for integers $M\ge1$. The middle range $1\le2bt\le M$ costs $O(Me^{-R^2/4})$ by the second bound. The part $2bt<1$ is $o(1)$ by~\eqref{eq:near0} and $\omega(bt)\to0$ for bounded~$t$. Taking $M$ large and then $R$ large gives $\E\Delta S=o(b^2)$, contrary to~\eqref{eq:needed}.
+
+\emph{Choice of a frequency.} On a subsequence there are $t=t_m>0$ with $\mathcal D(t)\le R$ and $1\le2bt\le M$. We can arrange that for every $R'>0$ there is a $C$ such that for all large $m$
+\[
+ 0\le u\le t,\quad \mathcal D(u)\le R'
+ \quad\Longrightarrow\quad u\le C\ \text{or}\ t-u\le C .
+\]
+Otherwise, for some fixed $R'$ a further subsequence has $t'$ with $\mathcal D(t')\le R'$ and both $t',t-t'\to\infty$. Replace $t$ by the smaller of these two frequencies. Its distance is at most $R+R'$ by subadditivity, and~\eqref{eq:near0} gives $2bt\ge1$ eventually for the replacement. Each step at least halves $2bt$, so the bound on the distance grows only finitely often.
+
+The displayed property survives a bounded change of $t$, by enlarging $C$. Minimize $\mathcal D(t+y)$ over $\abs y\le1/(2b)$. Since $\mathcal D(t+y)\ge\abs y/2-R$ there, a minimizer is interior with $\abs y\le4R$ for large $m$. Rename the minimizing frequency $t$ and take a nearest lattice point $\pi k$ to $ta$. The function $u\mapsto\abs{ua-\pi k}^2$ also has a local minimum at $t$, so for $\rho=\pi/t$ the vector $w=a/\rho-k$ satisfies $w\perp a$. The bounds on $w$ follow from nearest-point rounding. For~\eqref{eq:sep}, the range $[T,t-T]$ lies in $\{\mathcal D>R'\}$ for $T>C$ and large $m$. It is covered by $O(M+1)$ intervals of length $1/(2b)$. Apply the second integral bound and let $R'\to\infty$, using evenness for negative frequencies. Passing to a subsequence gives constant parity and a positive finite limit of $\rho/b$, since $2bt$ stays bounded above and away from zero. Also $\rho\abs k=\abs{a-\rho w}\to1$.
+
+\emph{The fourth sum.} Let $x=k_i+w_i$. Then $x^2\le x^4+2\abs x\abs{w_i}$. This is clear for $\abs x\ge1$ and for $k_i=0$, and in the remaining case $1-\abs x\le\abs{w_i}$. We multiply by $\rho^2$, sum over $\mathcal L$ and use Lemma~\ref{lem:split}:
+\begin{equation}\label{eq:L}
+ 1-\sqrt\ell-\ell\le\frac L{\rho^2}+2\rho\abs w .
+\end{equation}
+So $L\ge(1-o(1))\rho^2$, and $L\le b^2$ implies $\tau_*\le1$.
+\end{proof}
+
+The bound $\tau_*\le1$ has a second use: the spacing is so small compared with $b$ that the smoothed sign has no frequency on the dual lattice. This makes the sums in Section~\ref{sec:round} exact.
+
+\subsection{Slices}
+Let $\mathcal J\subset\Z$ be the set of integers of the parity of $\sum k_i$. The form $k\cdot X$ takes values in~$\mathcal J$.
+
+\begin{proposition}\label{prop:slices}
+Let $j=j_m\in\mathcal J$ satisfy $\rho j\to0$. Let $v=v_m$ satisfy $\abs v\le C$ and $v\cdot a\to0$, and let $E=E_m$ depend on boundedly many bits with $\abs E\le C$. Let $\phi=\phi_m$ range over a family of continuous functions compact for locally uniform convergence, with a common bound $C(1+\abs y^P)$ for some fixed $P\ge1$. Then
+\[
+ \E\,\phi(v\cdot X)\,E\,\one_{k\cdot X=j}=\kappa\rho\,\bigl(\E\,\phi(v\cdot X)\,E+o(1)\bigr).
+\]
+All slices satisfy $\E e^{\abs{v\cdot X}}\one_{k\cdot X=j}\le C'\rho$, uniformly in $j\in\mathcal J$. If the coefficients of $k$ are changed by a bounded amount in boundedly many places, both statements remain true with the new set~$\mathcal J$.
+\end{proposition}
+
+\begin{proof}
+First take $\phi(y)=e^{iy}$ and $E=1$. For $j\in\mathcal J$ inversion over half a period gives
+\[
+ \E e^{iv\cdot X}\one_{k\cdot X=j}=\frac\rho\pi\int_{-\pi/(2\rho)}^{\pi/(2\rho)}e^{-i\rho tj}\prod_i\cos(\rho tk_i+v_i)\,dt .
+\]
+Here $\rho tk$ differs from $ta$ by a vector of bounded length. So the integrand is dominated by $Ce^{-c\mathcal D(t)^2}$, and by~\eqref{eq:sep} only bounded $t$ contribute in the limit. For such $t$, $e^{-i\rho tj}\to1$, $\max_i\abs{\rho tk_i}\to0$, $\abs{\rho tk}\to\abs t$ and $\rho tk\cdot v\to0$. The product is $e^{-t^2/2}\prod\cos v_i+o(1)$. Indeed, with $z_i=\rho tk_i$, replacing $\cos(v_i+z_i)$ by $\cos(v_i)\exp(-v_iz_i-z_i^2/2)$ costs $O_C(\abs{z_i}v_i^2+z_i^2\abs{v_i}+\abs{z_i}^3)$ by Taylor expansion. These errors sum to $o(1)$ and partial products are bounded by $e^{\abs v\abs z}$. The integral of $e^{-t^2/2}$ is $\sqrt{2\pi}$ and $\sqrt{2\pi}/\pi=\kappa$.
+
+The tilted product estimate in the proof of Lemma~\ref{lem:conc} gives the exponential moment bound for every $j$. Indeed $\sin^2 x\ge4\dist(x,\pi\Z)^2/\pi^2$, so the tilted product still has the bound $Ce^{-c\mathcal D(t)^2}$. The same comparison of distances works after bounded changes in boundedly many entries of $k$, and all three estimates for $\rho tk$ on bounded intervals persist.
+
+Replacing $v$ by any fixed multiple gives the assertion for all exponentials. The cube laws of $v\cdot X$ and the slice measures divided by $\kappa\rho$ are tight by the exponential moments. Any two weak limits along the same subsequence have the same characteristic function. Taking also a locally uniformly convergent subsequence of the tests and using the exponential moments to truncate the polynomial tails gives the assertion for $\phi_m$.
+
+Finally fix the bits $X_i=x_i$ in the set $A$ on which $E$ depends. The remaining slice has index $j'=j-\sum_{i\in A}k_ix_i$ of the required parity, with $\rho j'\to0$ since $\max_i\rho\abs{k_i}\to0$. Deleting these factors preserves the product bound (each removes at most $\pi^2/4$ from the squared lattice distance) and the bounded-frequency limits. The shift $\sum_{i\in A}v_ix_i$ in the test is bounded, so the translated tests still belong to a compact family with common polynomial growth. Summing over the bounded number of patterns proves the claim.
+\end{proof}
+
+Consequently one may sum the formula over $j\in\mathcal J$ for continuous tests $\phi_{j,m}$ in such a family for each fixed $j$, provided $\abs{\phi_{j,m}(y)}\le C(1+\abs y^P)/(1+j^2)$ uniformly. The exponential moments bound both normalized tails by $O(\sum_{\abs j>J}(1+j^2)^{-1})$.
+
+\section{Rounding}\label{sec:round}
+
+\subsection{The balance}
+Let $V=w\cdot X$ and $q(y)=G_1(\rho y/b)$. For $y\in\R$ let $s(y)$ be the nearest integer of parity different from $\mathcal J$ minus~$y$, with the mean value $0$ if there are two of them. So $s(y)^2\le1$. The square is understood as its continuous version, equal to $1$ at these points.
+
+\begin{lemma}\label{lem:saw}
+Let $D_\rho(y)=D_1(\rho y/b)$. Then for large $m$ and all $y$
+\[
+ \sum_{j\in\mathcal J}D_\rho(j+y)=s(y),\qquad\sum_{j\in\mathcal J}(j+y)D_\rho(j+y)=\frac16-\frac{s(y)^2}2 .
+\]
+\end{lemma}
+
+\begin{proof}
+Between the jumps, the derivative of the first sum is $-\sum_{j\in\mathcal J}q'(j+y)$. The Fourier transform of $q'$ is supported on $\abs t\le\frac\rho{100b}<\pi$, because $\tau_*\le1$. So by Poisson summation, for the spacing~$2$, the sum of $q'$ is the constant $\frac12\int q'=1$, and that of $yq'(y)$ is~$0$. The first sum has slope $-1$, jumps of height $2$ at the points $y\in\mathcal J$, and is odd. This is $s$. The second sum is continuous with derivative $s$ between the jumps. So it is $c-\frac12s^2$. Its integral over a period vanishes by~\eqref{eq:sine}, and $s^2$ has mean~$\frac13$.
+\end{proof}
+
+\begin{proposition}\label{prop:balance}
+With the unit $\varpi=\dfrac{\K\rho^2}{2d}$, which is comparable with $d\ell$,
+\begin{equation}\label{eq:balance}
+ \frac{S_r(f)-G(r)}\varpi\ge\frac12-\E s(V)^2+\sum_{v}\Bigl(\frac{\E\Delta\,v\cdot X}{\kappa\rho}\Bigr)^2-o(1),
+\end{equation}
+where the sum has no term, one or two terms with vectors $v$ as in Proposition~\ref{prop:tests}.
+\end{proposition}
+
+\begin{proof}
+By~\eqref{eq:saving} and $L\ge(1-o(1))\rho^2$ the smooth part contributes at least $(\frac16-o(1))\varpi$. On the slice $k\cdot X=j$ we have $S=\rho(j+V)$. Proposition~\ref{prop:slices}, summed over $j$, and Lemma~\ref{lem:saw} give
+\[
+ \E\Delta S=\kappa\rho^2\Bigl(\frac16-\frac12\E s(V)^2+o(1)\Bigr).
+\]
+By Proposition~\ref{prop:cross} the cross term is $\varpi\bigl(\frac13-\E s(V)^2+o(1)\bigr)$. Proposition~\ref{prop:tests} gives the rest.
+\end{proof}
+
+If $V$ were uniformly distributed modulo~$2$, the first two terms would be $\frac12-\frac13$. They are negative if $V$ is close to an integer of the parity of~$\mathcal J$, in particular for even $\mathcal J$ and $w=0$. For even~$\mathcal J$ a small $V$ has $s(V)^2=(1-\abs V)^2$.
+
+\emph{Example.} Consider the right side of~\eqref{eq:balance} for an even block of $N\to\infty$ ones and one extra weight $\eta\to0^+$, before normalization. Take $d=N^{-1/4}$, $k=(1,\ldots,1,0)$ and $\rho=\sqrt{N+\eta^2}/N$. Then $w=a/\rho-k$ is perpendicular to $a$, $b\sim\rho$ and $V=\eta X_{N+1}+O(\eta^2)$ uniformly. The term $\frac12-\E s(V)^2$ tends to $-\frac12$. Only on the central slice does the extra bit decide the sign. Thus $\E fX_{N+1}$ equals the slice probability $\binom{N}{N/2}2^{-N}\sim\kappa\rho$. Flipping that bit changes $q(j+V)$ by $O(\eta/(1+j^2))$ by rapid decay of $q'$. Each slice has probability $O(\rho)$, so $\E X_{N+1}\widetilde f=O(\eta\rho)$. Thus the normalized projection of $\Delta$ on that bit tends to $1$ and its square contributes $1$ in the limit.
+
+\subsection{Which error vectors are possible}
+Write $\sigma=\abs w$.
+
+\begin{proposition}\label{prop:cases}
+After passing to a subsequence, and possibly after adding $\pm1$ to one coefficient of $k$ and subtracting it from~$w$, one of the following holds.
+\begin{enumerate}
+\item $\mathcal J$ is even and $w=tu+o(t)$ with $0<t\le\frac12+o(1)$, where $u$ is a vector with two entries $\pm1$ and zeros otherwise.
+\item $w=w_A+o(1)$, where $w_A$ has entries $\pm\frac12$ on an even number of places, at least four and boundedly many, and zeros otherwise.
+\end{enumerate}
+Up to $o(1)$, $\frac12-\E s(V)^2$ equals $-\frac12(1-2t)^2$ in case (i) and $0$ in case (ii).
+\end{proposition}
+
+\begin{proof}
+\emph{Even $\mathcal J$, $\sigma^2\le\frac12$.} If $\sigma=0$, then $S$ vanishes on the slice $k\cdot X=0$, which is not empty by Proposition~\ref{prop:slices}. So $\sigma>0$. Let $Y=V/\sigma$ and $m_1=\E\abs Y$. By monotonicity of the sign, on the slice~$j$
+\[
+ f\,Y\ge\sgn(j)Y+\one_{j=0}\abs Y .
+\]
+The sum of $\sgn(j)-q(j+y)$ over even $j$ is $-y$, by the derivative calculation in Lemma~\ref{lem:saw} and oddness at $y=0$. For the slice sum, $\abs{y(\sgn(j)-q(j+\sigma y))}\lesssim(1+\abs y^3)/(1+j^2)$ by rapid decay off the transition and $\sigma\le1$. Thus Proposition~\ref{prop:slices} and $\E Y^2=1$ give $\E\Delta Y\ge\kappa\rho(m_1-\sigma-o(1))$. By Szarek's inequality~\cite{Sz}, $m_1\ge1/\sqrt2\ge\sigma$, so the squared normalized projection is at least $(m_1-\sigma)^2-o(1)$. The unit vector $w/\sigma$ is perpendicular to~$a$. Since $1-s(y)^2\ge2\abs y-y^2$, \eqref{eq:balance} gives
+\begin{equation}\label{eq:szarek}
+ \frac{S_r(f)-G(r)}\varpi\ge-\frac12+2\sigma m_1-\sigma^2+(m_1-\sigma)^2-o(1)=m_1^2-\frac12-o(1).
+\end{equation}
+Thus~\eqref{eq:fail} forces $m_1\to1/\sqrt2$. By stability in Szarek's inequality, two squared entries of $w/\sigma$ tend to $\frac12$. Stability is due to De, Diakonikolas and Servedio~\cite[Theorem~9]{DDS}, the optimal linear constant to Xie~\cite[Theorem~1]{Xie}. The qualitative form used here is~\cite[Proposition~3.2]{P1}. This is case~(i) with $t=\sigma/\sqrt2$.
+
+\emph{The other cases.} For $\abs z\le1$ we have $z^2\le\frac12(1-\cos\pi z)-\frac17\sin^2\pi z$. In fact the difference of the two sides, as a function of $\pi\abs z\in[0,\pi]$, vanishes at both ends and has slope zero at~$0$, and its second derivative changes sign once, from plus to minus. Put $\gamma_j=\prod_i\cos(j\pi w_i)$ for $j=1,2$. Since $\cos\pi s(V)=\pm\cos\pi V$,
+\begin{equation}\label{eq:trig}
+ \frac12-\E s(V)^2\ge\frac{1-\gamma_2}{14}\pm\frac{\gamma_1}2 ,
+\end{equation}
+with $+$ for odd and $-$ for even $\mathcal J$. By $\abs{w_i}\le\frac12$, $\gamma_1\ge0$. Let $z_i=\sin^2\pi w_i$ and $x=\sum\min(z_i,1-z_i)$. Then $\abs{\gamma_2}\le e^{-2x}$.
+
+Let $\mathcal J$ be even and $\sigma^2\ge\frac12$. Then $\gamma_1\le e^{-\pi^2/4}<0.0849$. If $\gamma_2\le0.4$, the lower bound in~\eqref{eq:trig} is at least $0.6/14-0.0849/2>0.0004$, a contradiction. So $x<0.46$, and since $\gamma_2>0$, the number of $i$ with $z_i>\frac12$ is even. It is not zero, because otherwise $x=\sum z_i\ge4\sigma^2\ge2$. If there are at least four, then $\gamma_1\le(x/4)^2$ by the inequality of the means. If there are two, let their entries have absolute values $\frac12-\alpha_1,\frac12-\alpha_2$, $0\le\alpha_j<\frac14$. The other entries have total square at least $\alpha_1(1-\alpha_1)+\alpha_2(1-\alpha_2)\ge\frac34(\alpha_1+\alpha_2)$, so $x\ge3(\alpha_1+\alpha_2)$ and $\gamma_1\le\pi^2\alpha_1\alpha_2\le\frac{\pi^2}{36}x^2$. In both cases $\gamma_1\le0.13x$, while $1-\gamma_2\ge1-e^{-2x}\ge1.3x$. So~\eqref{eq:trig} is at least $0.02x$, and~\eqref{eq:fail} implies $x\to0$.
+
+If $\mathcal J$ is odd,~\eqref{eq:trig} and~\eqref{eq:fail} give $\gamma_1\to0$ and $\gamma_2\to1$. So again $x\to0$ and the number of $z_i>\frac12$ is even, and it is not zero because otherwise $\gamma_1^2\ge1-x$.
+
+By $\sin\pi y\ge2y$ on $[0,\frac12]$ the vector $w$ has distance at most $\frac12\sqrt x\to0$ from a vector with entries $0,\pm\frac12$. The number of its nonzero entries is even, and bounded because of $\abs w\le C$. If it is at least four, this is case~(ii). If it is two and $\mathcal J$ is even, this is case~(i) with $t=\frac12$. If it is two and $\mathcal J$ is odd, we move the sign of one of the two entries from $w$ to~$k$. The parity changes, $s(V)^2$ does not, and we are in case~(i) with $t=\frac12$. The new $w$ is not perpendicular to~$a$, but this is not used below.
+
+In case~(i) $u\cdot X$ is zero with probability $\frac12$ and takes each value $\pm2$ with probability $\frac14$, and $\E s(V)^2=\frac12(1+(1-2t)^2)+o(1)$. In case~(ii) $w_A\cdot X$ is an integer whose parity is uniform, and $\E s(V)^2=\frac12+o(1)$.
+\end{proof}
+
+\subsection{The ties of the reference form}
+In both cases the balance~\eqref{eq:balance} without tests is not positive. Now we use strictness.
+
+\begin{lemma}\label{lem:cond}
+Let $\abs v=1$.
+\begin{enumerate}
+\item If $u$ is as in Proposition~\ref{prop:cases}(i) and $v\cdot u=0$, then $\E\abs{v\cdot X}\one_{u\cdot X=0}\ge\frac1{2\sqrt2}$.
+\item If $A$ is a set of at least four indices and $\nu=\pm1$, then $\E\abs{v\cdot X}\one_{\prod_{i\in A}X_i=\nu}\ge\frac15$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+This is~\cite[Lemma~3.3]{P1}. For (i), on the event the two bits of $u$ are functions of one of them, their coefficients add up, and Szarek's inequality applies to a vector of length at least one. For (ii) use $\abs y\ge\frac35y^2-\frac4{125}y^4$ and the orthogonality of $(v\cdot X)^2$ to $\prod_{i\in A}X_i$.
+\end{proof}
+
+\emph{Case~(i).} We write $k+w$ as a combination of $k$, $u$ and a vector perpendicular to both and divide by the coefficient of~$k$. After this scaling by a factor $1+o(1)$, $f$ is the sign of
+\[
+ (k+t'u+B)\cdot X,\qquad\frac{t'}t\to1,\quad B\perp k,u,\quad\abs B=o(t).
+\]
+By Proposition~\ref{prop:slices} there are points with $k\cdot X=0$ and $u\cdot X=0$. At these points the form is $B\cdot X$. As there are no ties, $B\ne0$. Since $2t,2t'<2$, the forms $j+t'u\cdot X$ and $j+tu\cdot X$ have the same sign for even~$j$. We use the two tests $v=u/\sqrt2$ and $v'=B/\abs B$. They are orthogonal, and asymptotically perpendicular to~$a$.
+
+On the slice $j$ replace $\widetilde f$ by $q(j+tu\cdot X)$ in both projections. For fixed $j$ the cost is $O(\rho\abs{w-tu})$ by the bounded derivative and Cauchy--Schwarz with the slice moment bounds. Uniformly in $j$ it is $O(\rho/(1+j^2))$ since $\abs{q(j+y)-\sgn j}\lesssim(1+y^2)/(1+j^2)$ by rapid decay of the residual. Thus the total cost is $o(\rho)$.
+
+For the first projection $f$ may also be replaced by the sign of $j+tu\cdot X$. For $u\cdot X=0$ the test vanishes. For $u\cdot X=\pm2$ the margin $\abs{j+tu\cdot X}$ is $2t$ when $j=0$ and at least $\abs j-2t$ otherwise. Since $j$ is even and $2t\le1+o(1)$, it is at least $c\max(t,\abs j)$. A change of sign therefore requires $\abs{(w-tu)\cdot X}\ge c\max(t,\abs j)$. By the uniform slice moment bound applied to the direction of $w-tu$, the cost on this slice, including the bounded test, is at most
+\[
+ C\rho\,\frac{\abs{w-tu}^2}{\max(t^2,j^2)}
+ \le \frac{o(\rho)}{1+j^2},
+\]
+uniformly since $\abs{w-tu}=o(t)$ and $t$ is bounded. The sum is $o(\rho)$. By Lemma~\ref{lem:saw}
+\[
+ \frac{\E\Delta\,v\cdot X}{\kappa\rho}=\E\,s(tu\cdot X)\,\frac{u\cdot X}{\sqrt2}+o(1)=\frac{1-2t}{\sqrt2}+o(1),
+\]
+because $s(\pm2t)=\pm(1-2t)$. The square of this cancels the deficit $-\frac12(1-2t)^2$ of Proposition~\ref{prop:cases}. In the second projection the same reference part gives $o(\rho)$, by $B\perp u$. In addition, for $j=0$ and $u\cdot X=0$ the sign of $f$ is that of $B\cdot X$, and on the remaining points $f\,(B\cdot X)$ is not smaller than the reference sign times $B\cdot X$. By Proposition~\ref{prop:slices} and Lemma~\ref{lem:cond}(i)
+\[
+ \frac{\E\Delta\,v'\cdot X}{\kappa\rho}\ge\E\abs{v'\cdot X}\one_{u\cdot X=0}-o(1)\ge\frac1{2\sqrt2}-o(1).
+\]
+So~\eqref{eq:balance} is at least $\frac18-o(1)$. This contradicts~\eqref{eq:fail}.
+
+\emph{Case~(ii).} Let $B$ be the projection of $w-w_A$ to the space perpendicular to~$a$. Then $\abs B\to0$, and since $a=\rho(k+w)$, the vector $k+w_A+B$ is a positive multiple of~$a$. So $f$ is the sign of $(k+w_A+B)\cdot X$. For each pattern of the bits in $A$ for which $w_A\cdot X\in\mathcal J$, the slice $j=-w_A\cdot X$ is not empty. At its points the form is $B\cdot X$, so $B\ne0$. The test is $v=B/\abs B$. The reference part of the projection vanishes up to $o(\rho)$, because $s(y)=0$ for all integers $y$: if the parity of $y$ differs from $\mathcal J$, then $y$ itself is the nearest integer, and otherwise there are two at equal distance. The ties of the reference form give at least $\E\abs{v\cdot X}\one_{w_A\cdot X\in\mathcal J}-o(1)$ in the unit $\kappa\rho$. The parity of $w_A\cdot X$ is determined by $\prod_{i\in A}X_i$. So by Lemma~\ref{lem:cond}(ii) the projection is at least $\frac15-o(1)$, and~\eqref{eq:balance} is at least $\frac1{25}-o(1)$, again a contradiction. This completes the proof of Theorem~\ref{thm:near}, and with Theorem~\ref{thm:compact} that of Theorem~\ref{thm:regular}.\qed

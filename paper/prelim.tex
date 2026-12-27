@@ -1,0 +1,120 @@
+\section{Preliminaries}\label{sec:prelim}
+
+\subsection{The noise operator}
+For $\abs\rho\le1$ let $T_\rho g(x)$ be the mean of $g(\xi)$, where the signs $\xi_i$ are independent with mean $\rho x_i$. Then $T_\rho\prod_{i\in A}x_i=\rho^{\abs A}\prod_{i\in A}x_i$. Hence $T_\rho$ is self-adjoint, $T_\rho T_\sigma=T_{\rho\sigma}$, and
+\begin{equation}\label{eq:square}
+ S_r(f)=\E fT_rf=\E(T_{\sqrt r}f)^2\ge2\,\E f\,T_{\sqrt r}g-\E g^2\qquad(0\le r\le1)
+\end{equation}
+for every $g$, by $(T_{\sqrt r}f-g)^2\ge0$.
+
+\subsection{The odd lift}
+
+\begin{lemma}\label{lem:lift}
+Let $f$ be a halfspace with $\abs a=1$, $\abs{a_i}\le\delta$ for all $i$, and $\abs s<\delta$. There is a strict unit vector $u\in\R^{n+1}$ with $\abs{u_i}\le\delta$ for all $i$ and
+\[
+ S_r\bigl(\sgn(u\cdot x)\bigr)\le S_r(f)\qquad(0\le r\le1).
+\]
+\end{lemma}
+
+\begin{proof}
+The cube is finite. So we may move $s$ slightly, down if the value on ties is $1$ and up otherwise, without changing~$f$, until there are no ties. The function $F(x_0,x)=x_0f(x_0x)$ is the sign of $a\cdot x-sx_0$. If $\abs A$ is odd, then $\hat f(A)$ is the coefficient of $F$ at $A$, and if $\abs A$ is even, it is the coefficient at $A\cup\{0\}$. So the passage from $f$ to $F$ raises the degree of the even part by one and does not increase $S_r$. Finally divide by $\sqrt{1+s^2}$.
+\end{proof}
+
+This lift is Gopi's Proposition~12~\cite{Gopi}. For an arbitrary halfspace the lemma applies with $\delta=\abs s+1$.
+
+\subsection{Sums of random signs}
+For $z\in\R^n$ put $\norm z_4^4=\sum z_i^4$. The first moment of a Rademacher sum has a normal approximation of fourth order,
+\begin{equation}\label{eq:mean}
+ \bigl|\E\abs{a\cdot X-s}-\E\abs{g-s}\bigr|\le8\norm a_4^4\qquad(\abs a=1,\ s\in\R).
+\end{equation}
+Ky and Dang~\cite[Technical Supplement, Theorem~III.3.1]{KD} give the sharp asymptotic coefficient $\kappa/4+o(1)$ uniformly in $s$ as $\max_i\abs{a_i}\to0$. For $s=0$ see also Yu~\cite[Signed-third-moment estimate]{Yu1} for the order, Xie~\cite[Lemma~1]{Xie} and Eriksson~\cite[Theorem~1.4]{Er0} for lower bounds, and Eriksson~\cite[Theorem~3]{Er2} for both sharp asymptotic bounds. The estimate with constant $8$ is proved in~\cite{P2} and its Lean library. Here is the argument. For every random variable $Y$ with finite mean $\E\abs Y=\K\int_0^\infty(1-\E\cos(tY))\,t^{-2}dt$. So the left-hand side of~\eqref{eq:mean} is at most
+\[
+ \K\int_0^\infty\Bigl|\prod_i\cos(ta_i)-e^{-t^2/2}\Bigr|\frac{dt}{t^2}.
+\]
+Let $h=\max\abs{a_i}$. For $t\le1/h$ the difference is $O(\norm a_4^4t^4e^{-t^2/2})$. For $t>1/h$ the weighted inequality of the means gives $\prod\abs{\cos(ta_i)}\le\sum_ia_i^2\abs{\cos(ta_i)}^{1/a_i^2}$. The $i$-th function has peaks of width $O(1)$ at the multiples of $\pi/\abs{a_i}$, so its integral against $t^{-2}$ over $t>1/\abs{a_i}$ is $O(a_i^2)$, and it is small before that. The sum is $O(\norm a_4^4)$. For the Kolmogorov distance the order is only $\norm a_4^2$; the sharp bound is in~\cite{Fo}.
+
+\begin{lemma}\label{lem:conc}
+Let $c>0$ and suppose that $\sum_{\abs{a_i}\le2c}a_i^2\ge\frac12$. Then for all $y\in\R$ and $M\ge0$ and every vector $v$ with $\abs v^2\le M$
+\[
+ \E\frac{e^{\abs{v\cdot X}}}{1+(a\cdot X-y)^2/c^2}\le C_Mc .
+\]
+Let $I$ contain each index independently with probability $d^2$, $0<d\le1/\sqrt2$. Then
+\[
+ \E\frac1{1+(\sum_{i\in I}a_iX_i-y)^2/c^2}\le C\,\frac cd .
+\]
+\end{lemma}
+
+\begin{proof}
+Put $B(x)=\int_0^1(1-t)^2\cos(tx)\,dt=2(x-\sin x)/x^3$. Then $(1+x^2)^{-1}\le4B(x/2)$. So it suffices to bound $\E e^{\pm v\cdot X}\cos(t(a\cdot X-y)/(2c))$ for $0\le t\le1$. Let $\theta=t/(2c)$. The unnormalized factor $\E e^{(\pm v_i+\mathrm i\theta a_i)X_i}$ has squared modulus
+\[
+ \cos^2(\theta a_i)+\sinh^2 v_i
+ \le\exp\bigl(-\sin^2(\theta a_i)+e^M v_i^2\bigr),
+\]
+since $\sinh^2 v_i\le e^{v_i^2}-1\le e^M v_i^2$. For $\abs{a_i}\le2c$ we have $\abs{\theta a_i}\le1$, so $\sin^2(\theta a_i)\ge\theta^2a_i^2/4$. Summing gives at least $\theta^2/8$ from the sines and at most $Me^M$ from the tilt. Taking the square root bounds the product by $e^{Me^M/2}e^{-\theta^2/16}$, whose integral over $t$ is at most $C_Mc$. In the second case the factor is $1-d^2(1-\cos\theta a_i)$, the product is at most $e^{-d^2\theta^2/16}$, and the integral is at most $Cc/d$.
+\end{proof}
+
+The lemma bounds the probability that $a\cdot X$ lies in a given interval of length $c$ by $Cc$, also after an exponential tilt.
+
+\subsection{Stein's method for smooth tests}
+We need two comparisons with a normal variable. A test $q$ has Lipschitz constant $L$. For $\abs u=1$ put $U=u\cdot X$, $B=\sum u_i^4$, $m\ge\max\abs{u_i}$.
+
+\begin{proposition}\label{prop:stein}
+We have $\abs{\E q(U)-\E q(g)}\le30L\sum\abs{u_i}^3$. If moreover $q$ is even and twice continuously differentiable, and three times differentiable off $0$ with $\abs{q'''}\le M$, then
+\begin{equation}\label{eq:stein}
+ \Bigl|\E q(U)-\E q(g)+\frac B{12}\E(g^4-6g^2+3)q(g)\Bigr|\le10^5MmB .
+\end{equation}
+\end{proposition}
+
+It is important that $L$ does not enter the second bound.
+
+\begin{proof}
+\emph{The solution.} Put $\bar q=q-\E q(g)$ and
+\[
+ P(x)=\frac1{\varphi(x)}\int_{-\infty}^x\bar q(y)\varphi(y)\,dy=-\int_0^\infty\bar q(x+y)\,e^{-xy-y^2/2}\,dy .
+\]
+The two expressions agree because $\E\bar q(g)=0$. We have $P'-xP=\bar q$, the equation of Stein~\cite[(2.12), for bounded tests]{Stein}. The reflection $x\mapsto-x$ turns $P$ into minus the solution for $q(-x)$. So for bounds it suffices to take $x\ge0$. Let
+\[
+ I_0=\int_0^\infty e^{-xy-y^2/2}dy,\qquad I_1=\int_0^\infty ye^{-xy-y^2/2}dy=1-xI_0 .
+\]
+Then $I_0\le\sqrt{\pi/2}$, $xI_0\le1$, $I_1\le1$ and $x^2I_1\le1$. Since $\abs{\bar q(x+y)}\le L(x+y+1)$, we get $\abs P\le5L$. For the derivative we compare $\bar q(x+y)$ with $\bar q(x)$ and obtain $P=-\bar q(x)I_0+O(LI_1)$ with constant one. Hence
+\[
+ P'=xP+\bar q=\bar q(x)I_1+O(LxI_1),\qquad\abs{xP'(x)}\le L(2x^2+x)I_1\le3L .
+\]
+It follows that $xP$ has derivative $P+xP'$, bounded by $8L$, and that $P'$ has Lipschitz constant at most $11L$.
+
+\emph{The first claim.} Let $U_i=U-u_iX_i$. It is independent of $X_i$, so
+\[
+ \E X_iP(U)=\frac12\E\bigl(P(U_i+u_i)-P(U_i-u_i)\bigr)=\frac12\E\int_{-u_i}^{u_i}P'(U_i+y)\,dy=u_i\E P'(U)+O(22Lu_i^2).
+\]
+We multiply by $u_i$ and sum: $\abs{\E UP(U)-\E P'(U)}\le22L\sum\abs{u_i}^3$. By Stein's equation this is the claim.
+
+\emph{Derivatives of the solution.} Now let $q$ be as in the second part. Then $P$ is odd and three times differentiable. Put $F=P''$. Differentiation of Stein's equation gives $F=xP'+P+q'$ and
+\begin{equation}\label{eq:F}
+ F'-xF=q''+2P',\qquad F''-xF'-3F=q'''\quad(x\ne0).
+\end{equation}
+So $F(0)=0$, and $\abs F\le11L$. We claim that in fact $\abs F\le M/3$. Let $\eta>0$ and suppose that $F-\frac M3-\eta(1+x^2)$ has a positive value on $x>0$. This function is negative at $0$ and tends to $-\infty$. At its maximum $x_0>0$ we have $F'=2\eta x_0$, $F''\le2\eta$ and $F>\frac M3+\eta(1+x_0^2)$, but by~\eqref{eq:F}
+\[
+ F''\ge2\eta x_0^2+3\Bigl(\frac M3+\eta(1+x_0^2)\Bigr)-M\ge3\eta ,
+\]
+a contradiction. Let $\eta\to0$. The same argument applies to $-F$ and on the other half-line. This is the step that removes~$L$.
+
+The first equation in~\eqref{eq:F} is Stein's equation for the test $q''+2P'$, and $F$ is its bounded solution. The Lipschitz constant of this test is at most $M+2\cdot\frac M3$. By the first part $P'''=F'$ has Lipschitz constant at most $11\cdot\frac53M\le20M$.
+
+\emph{The second claim.} If $P'''$ has Lipschitz constant $C$, then the trapezoidal rule has the error
+\[
+ P(y)-P(x)=\frac{y-x}2\bigl(P'(x)+P'(y)\bigr)-\frac{(y-x)^3}{12}P'''(x)+O\bigl(C(y-x)^4\bigr).
+\]
+With $x=U_i-u_i$, $y=U_i+u_i$ and $C=20M$ we get
+\[
+ \E X_iP(U)=u_i\E P'(U)-\frac{u_i^3}3\E P'''(U)+O(Mu_i^4).
+\]
+We multiply by $u_i$ and sum. The errors add up to $O(M\sum\abs{u_i}^5)=O(MmB)$, and
+\[
+ \E q(U)-\E q(g)=\E P'(U)-\E UP(U)=\frac B3\,\E P'''(U)+O(MmB).
+\]
+The first claim gives $\abs{\E P'''(U)-\E P'''(g)}\le600Mm$. Integrating once by parts with $(P\varphi)'=\bar q\varphi$ and three times with $\varphi'=-x\varphi$ yields
+\[
+ \E(g^4-6g^2+3)q(g)=-4\,\E(g^3-3g)P(g)=-4\,\E P'''(g).
+\]
+The resulting constant is less than $10^5$.
+\end{proof}

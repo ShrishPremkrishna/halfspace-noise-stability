@@ -1,0 +1,122 @@
+\section{Correlations bounded away from one}\label{sec:compact}
+
+In this section $0<r\le R<1$, $t=\sqrt r$, and constants may depend on~$R$. We prove Theorem~\ref{thm:compact}.
+
+\subsection{Idea}
+Suppose first that $X$ is replaced by a normal vector. For $f=\sgn(a\cdot X)$ the function $T_tf$ is $H_t(a\cdot X)$, where
+\[
+ H_v(x)=2\Phi\Bigl(\frac{vx}{\sqrt{1-v^2}}\Bigr)-1 ,\qquad 0\le v<1,
+\]
+and $T_tH_t(a\cdot X)=H_r(a\cdot X)$. On the cube we use~\eqref{eq:square} with $g=H_t(u\cdot X)$. The choice $u=a$ would give the term $\lambda\bigl((\E\abs{a\cdot X})^2-\K\bigr)$, which can be negative. The vector
+\[
+ \chi_i=\E f(X)X_i,\qquad \abs\chi^2=W(a),\qquad u=\chi/\abs\chi
+\]
+gives $\E f\,(u\cdot X)=\sqrt{W(a)}$ instead, the largest value possible. We must show that $u$ is so close to $a$ that nothing else changes at the order~$\beta$, and compute the terms of order~$\beta$.
+
+\subsection{The direction of the linear coefficients}\label{sec:direction}
+Let $\abs a=1$, $\abs{a_i}\le h\le\frac1{3000}$, $f=\sgn(a\cdot x)$, $W=W(a)$. For every vector $z$ we have $\chi\cdot z=\E f\,(z\cdot X)\le\E\abs{z\cdot X}$, with equality for $z=a$.
+
+\begin{lemma}\label{lem:direction}
+We have $\abs{\sqrt W-\kappa}\lesssim\beta$ and $\abs{u-a}\lesssim\sqrt\beta$. Moreover $\abs{u_i}\lesssim h$ and $B:=\sum u_i^4\lesssim\beta$. If $f(X)\ne\sgn(u\cdot X)$, then $\abs{u\cdot X}\le\abs{(u-a)\cdot X}$.
+\end{lemma}
+
+\begin{proof}
+By~\eqref{eq:mean}, $\abs{\chi\cdot a-\kappa}\le8\beta$. Let $v\perp a$ be a unit vector and $z=a+\sqrt\beta v$. Then $\abs z=\sqrt{1+\beta}$ and $\norm z_4^4\le16\beta$. By~\eqref{eq:mean} for $z/\abs z$,
+\[
+ \chi\cdot a+\sqrt\beta\,\chi\cdot v\le\sqrt{1+\beta}\,(\kappa+128\beta)\le\kappa+257\beta .
+\]
+So $\chi\cdot v\le265\sqrt\beta$, and therefore $\chi=(\chi\cdot a)a+O(\sqrt\beta)$ with an orthogonal error. Pythagoras gives the first two claims. For the entries let $v$ be the $i$-th unit vector: $\chi_i=\kappa a_i+O(\sqrt\beta)$ and $\sqrt\beta\le h$. The bound for $B$ follows from $\norm{u-a}_4\le\abs{u-a}\lesssim\sqrt\beta\le\beta^{1/4}$. The last claim is clear, since $a\cdot X$ and $u\cdot X$ do not have the same strict sign.
+\end{proof}
+
+By the last claim the replacement of $f$ by $\sgn(u\cdot X)$ costs only $\E\abs{(u-a)\cdot X}^3\lesssim\beta^{3/2}\le h\beta$ in the mean of $f\,q(u\cdot X)$, if $\abs{q(x)}\lesssim\abs x^3$. This is why the linear term has to be split off first.
+
+\subsection{The noise operator on the test}
+All derivatives of $H_v$ of orders $1\le j\le7$ are bounded by $Cv^j$ for $v\le\sqrt R$.
+
+\begin{lemma}\label{lem:replace}
+Let $U=u\cdot X$ and $Z=\sum u_i^3X_i$, and let $\abs{u_i}\le m$. Then
+\[
+ T_tH_t(U)=H_r(U)-\frac{1-r}{3r}ZH_r'''(U)-\frac{(1-r)(1-3r)}{12r^2}BH_r''''(U)+e,\qquad \E\abs e\lesssim r\,m\,B .
+\]
+\end{lemma}
+
+\begin{proof}
+Fix $X$. Under $T_t$ the sum $U$ becomes $tU+Y$, $Y=\sum Y_i$, where $Y_i=u_i(\xi_i-tX_i)$ and $\xi_i$ is a sign of mean $tX_i$. The variable $Y_i$ is centred and has cumulants
+\begin{equation}\label{eq:cumulants}
+ (1-r)u_i^2,\qquad -2t(1-r)u_i^3X_i,\qquad -2(1-r)(1-3r)u_i^4
+\end{equation}
+of orders two to four. Let $N$ be an independent standard normal variable and put, for $0\le\sigma\le1$,
+\[
+ M_j(\sigma)=\E H_t^{(j)}\Bigl(tU+\sigma Y+\sqrt{(1-r)(1-\sigma^2)}\,N\Bigr).
+\]
+Then $M_0(1)=T_tH_t(U)$. For $\sigma=0$ there are only normal variables, so $M_0(0)=H_r(U)$, and by translation $M_j(0)=t^{-j}H_r^{(j)}(U)$. Integration by parts in $N$ gives $M_0'(\sigma)=\E YH_t'(\cdot)-\sigma(1-r)\E H_t''(\cdot)$. We expand $\E Y_iH_t'(\cdot)$ in $Y_i$ up to fourth order. The second cumulants cancel the last term, and the sum of the others is
+\[
+ M_0'(\sigma)=-\sigma^2t(1-r)ZM_3(\sigma)-\tfrac13\sigma^3(1-r)(1-3r)BM_4(\sigma)+O(rmB).
+\]
+The same expansion to second order shows $\abs{M_j(\sigma)-M_j(0)}\lesssim r\sqrt B$ for $j=3,4$. Integrate over $\sigma$ and use $\E\abs Z\le m\sqrt B$, $\sqrt B\le m$.
+\end{proof}
+
+\subsection{Four expectations and their cancellation}
+Put $\lambda=\lambda(r)$, $c=\sqrt{(1-r)/(1+r)}$ and
+\[
+ A=\E\sgn(g)H_r''''(g),\qquad D=\E\abs gH_r'''(g).
+\]
+
+\begin{proposition}\label{prop:four}
+Under the assumptions of Section~\ref{sec:direction}
+\begin{align*}
+ \E fH_r(U)&=G(r)+\kappa\lambda(\sqrt W-\kappa)-\frac B{12}(A-\K\lambda^3)+O(rh\beta),\\
+ \E fZH_r'''(U)&=BD+O(r^3h\beta),\\
+ \E fH_r''''(U)&=A+O(r^4h),\\
+ \E H_t(U)^2&=G(r)+\frac B6\K r^2(c^3+3c)+O(rh\beta).
+\end{align*}
+Moreover
+\begin{equation}\label{eq:AD}
+ A=\K\frac{\lambda^5(3+\lambda^2)}{(1+\lambda^2)^2},\qquad D=\K\frac{\lambda^3(\lambda^2-1)}{(1+\lambda^2)^2}.
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+\emph{First line.} We have $H_r'(0)=\kappa\lambda$ and $\E fU=\sqrt W$. In the remainder $f$ may be replaced by $\sgn U$, as explained after Lemma~\ref{lem:direction}. We apply~\eqref{eq:stein} to $q(x)=\sgn(x)(H_r(x)-\kappa\lambda x)$, which is even and twice continuously differentiable. Its Gaussian mean is $G(r)-\K\lambda$. In the fourth moment four integrations by parts on both half-lines give $\E(g^4-6g^2+3)q(g)=A+2\varphi(0)H_r'''(0)=A-\K\lambda^3$. The second term comes from the jump of $q'''$ at~$0$.
+
+\emph{Third line.} $H_r''''(0)=0$. So $f$ may be replaced by $\sgn U$ at the cost $\E\abs{(u-a)\cdot X}\lesssim h$, and the test $\sgn(x)H_r''''(x)$ is Lipschitz.
+
+\emph{Second line.} $\E fZ=\sum u_i^3\chi_i=B\sqrt W$. We split off $H_r'''(0)$ and replace $f$ by $\sgn U$; the cost is at most a constant times $\E\abs Z\abs{(u-a)\cdot X}^2\lesssim h\beta$. The function $q(x)=\sgn(x)(H_r'''(x)-H_r'''(0))$ has a Lipschitz derivative, so $\E X_iq(U)=u_i\E q'(U)+O(u_i^2)$ and $\E Zq(U)=B\E q'(U)+O(mB)$. Finally $\E q'(g)=A=D-\kappa H_r'''(0)$ by integration by parts.
+
+\emph{Fourth line.} We apply~\eqref{eq:stein} to $H_t^2$. The third derivative of this test is $O(t^3)$. We need its fourth moment. For $y\in\R$ the function $C(y)=\E H_t(g-y/t)^2$ is the correlation of the signs of two standard normal variables of correlation $r$, both shifted by~$y$. We have $C(0)=G(r)$, and by conditioning on one variable at the boundary
+\begin{equation}\label{eq:shift}
+ C'(y)=4\varphi(y)\bigl(2\Phi(cy)-1\bigr).
+\end{equation}
+So the fourth derivative at $0$ is $-2\K(c^3+3c)$. On the other hand, four derivatives of the translated density produce the polynomial $g^4-6g^2+3$, and hence $\E(g^4-6g^2+3)H_t(g)^2=t^4C''''(0)=-2\K r^2(c^3+3c)$.
+
+The formulas~\eqref{eq:AD} follow from $\E\abs ge^{-\lambda^2g^2/2}=\kappa(1+\lambda^2)^{-1}$ and $\E\abs g^3e^{-\lambda^2g^2/2}=2\kappa(1+\lambda^2)^{-2}$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:compact}(i)]
+We insert Lemma~\ref{lem:replace} and Proposition~\ref{prop:four} into~\eqref{eq:square}. Up to $O(rh\beta)$,
+\[
+ S_r(f)-G(r)\ge2\kappa\lambda(\sqrt W-\kappa)-\frac B6\,\Gamma,
+\]
+\[
+ \Gamma=A-\K\lambda^3+\frac{4(1-r)}rD+\frac{(1-r)(1-3r)}{r^2}A+\K r^2(c^3+3c).
+\]
+Now $\Gamma=0$ for every~$r$. To see this, write $\lambda=r/\sqrt{1-r^2}$, $1+\lambda^2=(1-r^2)^{-1}$ and $c=(1-r)/\sqrt{1-r^2}$ and multiply with $(1-r^2)^{3/2}/(\K r^3)$. The four terms become
+\[
+ r^2(3-2r^2)-1,\quad \frac{4(1-r)^2(1+r)(2r^2-1)}r,\quad (1-r)(1-3r)(3-2r^2),\quad \frac{2(1-r)^2(2+r)}r ,
+\]
+in the order in which they stand in~$\Gamma$ (the first is $A-\K\lambda^3$), and their sum is zero. Finally $2\kappa(\sqrt W-\kappa)=W-\K-(\sqrt W-\kappa)^2$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:compact}(ii)]
+\emph{Small thresholds.} Let $f$ be strict with $s=0$ and $h\le\eta$. By~\eqref{eq:input} the bracket in~(i) is at least $10^{-7}\beta-O(\beta^2)\ge10^{-8}\beta$, if $\eta$ is small. Since $\lambda(r)\ge r$, we get $S_r(f)-G(r)\ge r\beta(10^{-8}-L\eta)>0$. By Lemma~\ref{lem:lift} this holds for all halfspaces with $\abs{a_i}\le\eta$ and $\abs s<\eta$.
+
+\emph{Other thresholds.} Let $\abs s\ge\eta/2$. We use~\eqref{eq:square} with $g=H_{t,s}(a\cdot X)$, where $H_{v,s}(x)=2\Phi\bigl((vx-s)/\sqrt{1-v^2}\bigr)-1$. Lemma~\ref{lem:replace} has a crude version for this shifted function, $T_tH_{t,s}(a\cdot X)=H_{r,s}(a\cdot X)+O(\sqrt\beta)$. Proposition~\ref{prop:stein} and the bound
+\[
+ \bigl|\E\sgn(a\cdot X-s)-\E\sgn(g-s)\bigr|\lesssim h,
+\]
+which follows from~\eqref{eq:mean} and the convexity of $s\mapsto\E\abs{a\cdot X-s}$, give
+\[
+ S_r(f)\ge C(s)-O(h),
+\]
+where $C(s)$ is as above the correlation of two signs with common shift~$s$. By~\eqref{eq:shift} the even function $C$ increases on $[0,\infty)$. Its increase on $[0,\eta/2]$ is bounded below for $r\le R$. So $S_r(f)>G(r)$, if $h$ is small in terms of $R$ and~$\eta$.
+\end{proof}
