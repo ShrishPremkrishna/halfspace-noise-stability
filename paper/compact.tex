@@ -7,7 +7,7 @@ Suppose first that $X$ is replaced by a normal vector. For $f=\sgn(a\cdot X)$ th
 \[
  H_v(x)=2\Phi\Bigl(\frac{vx}{\sqrt{1-v^2}}\Bigr)-1 ,\qquad 0\le v<1,
 \]
-and $T_tH_t(a\cdot X)=H_r(a\cdot X)$. On the cube we use~\eqref{eq:square} with $g=H_t(u\cdot X)$. The choice $u=a$ would give the term $\lambda\bigl((\E\abs{a\cdot X})^2-\K\bigr)$, which can be negative. The vector
+and $T_tH_t(a\cdot X)=H_r(a\cdot X)$. On the cube we use~\eqref{eq:square} with $g=H_t(u\cdot X)$. We choose the direction of the linear coefficients. The vector
 \[
  \chi_i=\E f(X)X_i,\qquad \abs\chi^2=W(a),\qquad u=\chi/\abs\chi
 \]
@@ -31,10 +31,10 @@ So $\chi\cdot v\le265\sqrt\beta$, and therefore $\chi=(\chi\cdot a)a+O(\sqrt\bet
 By the last claim the replacement of $f$ by $\sgn(u\cdot X)$ costs only $\E\abs{(u-a)\cdot X}^3\lesssim\beta^{3/2}\le h\beta$ in the mean of $f\,q(u\cdot X)$, if $\abs{q(x)}\lesssim\abs x^3$. This is why the linear term has to be split off first.
 
 \subsection{The noise operator on the test}
-All derivatives of $H_v$ of orders $1\le j\le7$ are bounded by $Cv^j$ for $v\le\sqrt R$.
+All derivatives of $H_v$ of orders $1\le j\le7$ are bounded by $Cv^j$ for $0\le v\le\sqrt R$.
 
 \begin{lemma}\label{lem:replace}
-Let $U=u\cdot X$ and $Z=\sum u_i^3X_i$, and let $\abs{u_i}\le m$. Then
+Let $\abs u=1$, $U=u\cdot X$, $Z=\sum u_i^3X_i$, $B=\sum u_i^4$ and $\abs{u_i}\le m$. Then
 \[
  T_tH_t(U)=H_r(U)-\frac{1-r}{3r}ZH_r'''(U)-\frac{(1-r)(1-3r)}{12r^2}BH_r''''(U)+e,\qquad \E\abs e\lesssim r\,m\,B .
 \]

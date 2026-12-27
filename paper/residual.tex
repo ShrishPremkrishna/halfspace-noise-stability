@@ -1,6 +1,6 @@
 \section{The rest of the sign}\label{sec:residual}
 
-The function $\Delta=D_1(S/b)$ is of size one on $\abs S\lesssim b$ and rapidly decreasing outside. So all its moments are of order $b$. More precisely, Lemma~\ref{lem:conc} with $c=b$ gives for all fixed $j$, $M$ and vectors $v$ with $\abs v^2\le M$
+Fix an integer $j\ge0$ and $M\ge0$. For $\Delta=D_1(S/b)$, Lemma~\ref{lem:conc} with $c=b$ gives, for all sufficiently large $m$ and all $\abs v^2\le M$,
 \begin{equation}\label{eq:moments}
  \E\abs\Delta\Bigl(1+\Bigl|\frac Sb\Bigr|^j\Bigr)e^{\abs{v\cdot X}}\le C_{j,M}\,b .
 \end{equation}
@@ -11,7 +11,7 @@ The function $\Delta=D_1(S/b)$ is of size one on $\abs S\lesssim b$ and rapidly 
 $\displaystyle 2\,\E\Delta\,T_r\widetilde f=\frac\kappa d\,\E\Delta S+O\bigl(d\ell(\sqrt\ell+d+\ell)\bigr)$.
 \end{proposition}
 
-The idea is that $T_r\widetilde f$ is a smooth function of $S$ on the scale~$d$, close to $H_r(S)$ with slope $\kappa/(2d)$ at zero. On the support of $\Delta$ only this slope counts. The next lemma makes this precise for a single frequency.
+We estimate the noise operator one frequency at a time, retaining the linear term in $S$ in the cross term.
 
 \begin{lemma}\label{lem:polar}
 Let $\rho=1-2e$, $0\le e\le\frac18$. There are $M(t)\ge0$ and $\Theta(t)\in\R^n$ with
@@ -52,7 +52,7 @@ Let $v,w\in\R^n$ depend on $m$, with $\abs v,\abs w\to1$, $v\cdot w\to0$, $v\cdo
 The bound with only one of the two terms also holds.
 \end{proposition}
 
-The noise maps $\Delta$ to a function on the scale $d$ in~$S$. We test with a linear form times a Gaussian bump on this scale.
+We test with a linear form times a Gaussian bump on the scale $d$ in~$S$.
 
 \begin{proof}
 Let $\abs y\le C$, $y\cdot a\to0$, $Y=y\cdot X$ and $g_*=Y\,e^{-S^2/(4d^2)}$. By~\eqref{eq:square}

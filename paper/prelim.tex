@@ -17,7 +17,7 @@ Let $f$ be a halfspace with $\abs a=1$, $\abs{a_i}\le\delta$ for all $i$, and $\
 \end{lemma}
 
 \begin{proof}
-The cube is finite. So we may move $s$ slightly, down if the value on ties is $1$ and up otherwise, without changing~$f$, until there are no ties. The function $F(x_0,x)=x_0f(x_0x)$ is the sign of $a\cdot x-sx_0$. If $\abs A$ is odd, then $\hat f(A)$ is the coefficient of $F$ at $A$, and if $\abs A$ is even, it is the coefficient at $A\cup\{0\}$. So the passage from $f$ to $F$ raises the degree of the even part by one and does not increase $S_r$. Finally divide by $\sqrt{1+s^2}$.
+The cube is finite. So we may move $s$ slightly, down if the value on ties is $1$ and up otherwise, without changing~$f$, until there are no ties. The function $F(x_0,x)=x_0f(x_0x)$ is the sign of $a\cdot x-sx_0$. Averaging over the extra signs gives $S_r(F)=\frac{1+r}2 S_r(f)-\frac{1-r}2 S_{-r}(f)$, which is at most $S_r(f)$ since $S_r(f)+S_{-r}(f)\ge0$. Finally divide by $\sqrt{1+s^2}$.
 \end{proof}
 
 This lift is Gopi's Proposition~12~\cite{Gopi}. For an arbitrary halfspace the lemma applies with $\delta=\abs s+1$.
@@ -27,11 +27,11 @@ For $z\in\R^n$ put $\norm z_4^4=\sum z_i^4$. The first moment of a Rademacher su
 \begin{equation}\label{eq:mean}
  \bigl|\E\abs{a\cdot X-s}-\E\abs{g-s}\bigr|\le8\norm a_4^4\qquad(\abs a=1,\ s\in\R).
 \end{equation}
-Ky and Dang~\cite[Technical Supplement, Theorem~III.3.1]{KD} give the sharp asymptotic coefficient $\kappa/4+o(1)$ uniformly in $s$ as $\max_i\abs{a_i}\to0$. For $s=0$ see also Yu~\cite[Signed-third-moment estimate]{Yu1} for the order, Xie~\cite[Lemma~1]{Xie} and Eriksson~\cite[Theorem~1.4]{Er0} for lower bounds, and Eriksson~\cite[Theorem~3]{Er2} for both sharp asymptotic bounds. The estimate with constant $8$ is proved in~\cite{P2} and its Lean library. Here is the argument. For every random variable $Y$ with finite mean $\E\abs Y=\K\int_0^\infty(1-\E\cos(tY))\,t^{-2}dt$. So the left-hand side of~\eqref{eq:mean} is at most
+Ky and Dang~\cite[Technical Supplement, Theorem~III.3.1]{KD} give the sharp asymptotic coefficient $\kappa/4+o(1)$ uniformly in $s$ as $\max_i\abs{a_i}\to0$. For $s=0$ see also Yu~\cite[Signed-third-moment estimate]{Yu1} for the order, Xie~\cite[Lemma~1]{Xie} and Eriksson~\cite[Theorem~1.4]{Er0} for lower bounds, and Eriksson~\cite[Theorem~3]{Er2} for both sharp asymptotic bounds. The estimate with constant $8$ is proved in~\cite{P2} and its Lean library. Here is the argument. For a finite Rademacher sum with a shift, the cosine identity reads $\E\abs Y=\K\int_0^\infty(1-\E\cos(tY))\,t^{-2}dt$. So the left-hand side of~\eqref{eq:mean} is at most
 \[
  \K\int_0^\infty\Bigl|\prod_i\cos(ta_i)-e^{-t^2/2}\Bigr|\frac{dt}{t^2}.
 \]
-Let $h=\max\abs{a_i}$. For $t\le1/h$ the difference is $O(\norm a_4^4t^4e^{-t^2/2})$. For $t>1/h$ the weighted inequality of the means gives $\prod\abs{\cos(ta_i)}\le\sum_ia_i^2\abs{\cos(ta_i)}^{1/a_i^2}$. The $i$-th function has peaks of width $O(1)$ at the multiples of $\pi/\abs{a_i}$, so its integral against $t^{-2}$ over $t>1/\abs{a_i}$ is $O(a_i^2)$, and it is small before that. The sum is $O(\norm a_4^4)$. For the Kolmogorov distance the order is only $\norm a_4^2$; the sharp bound is in~\cite{Fo}.
+Omit zero coefficients and put $h=\max\abs{a_i}$. For $t\le1/h$ the difference is $O(\norm a_4^4t^4e^{-t^2/2})$. For $t>1/h$ the weighted inequality of the means gives $\prod\abs{\cos(ta_i)}\le\sum_ia_i^2\abs{\cos(ta_i)}^{1/a_i^2}$. The $i$-th function has peaks of width $O(1)$ at the multiples of $\pi/\abs{a_i}$, so its integral against $t^{-2}$ over $t>1/\abs{a_i}$ is $O(a_i^2)$, and it is small before that. The sum is $O(\norm a_4^4)$. For the Kolmogorov distance the order is only $\norm a_4^2$; the sharp bound is in~\cite{Fo}.
 
 \begin{lemma}\label{lem:conc}
 Let $c>0$ and suppose that $\sum_{\abs{a_i}\le2c}a_i^2\ge\frac12$. Then for all $y\in\R$ and $M\ge0$ and every vector $v$ with $\abs v^2\le M$
@@ -45,15 +45,13 @@ Let $I$ contain each index independently with probability $d^2$, $0<d\le1/\sqrt2
 \end{lemma}
 
 \begin{proof}
-Put $B(x)=\int_0^1(1-t)^2\cos(tx)\,dt=2(x-\sin x)/x^3$. Then $(1+x^2)^{-1}\le4B(x/2)$. So it suffices to bound $\E e^{\pm v\cdot X}\cos(t(a\cdot X-y)/(2c))$ for $0\le t\le1$. Let $\theta=t/(2c)$. The unnormalized factor $\E e^{(\pm v_i+\mathrm i\theta a_i)X_i}$ has squared modulus
+Put $B(x)=\int_0^1(1-t)^2\cos(tx)\,dt$, which equals $2(x-\sin x)/x^3$ for $x\ne0$. Then $(1+x^2)^{-1}\le4B(x/2)$. So it suffices to bound $\E e^{\pm v\cdot X}\cos(t(a\cdot X-y)/(2c))$ for $0\le t\le1$. Let $\theta=t/(2c)$. The unnormalized factor $\E e^{(\pm v_i+\mathrm i\theta a_i)X_i}$ has squared modulus
 \[
  \cos^2(\theta a_i)+\sinh^2 v_i
  \le\exp\bigl(-\sin^2(\theta a_i)+e^M v_i^2\bigr),
 \]
 since $\sinh^2 v_i\le e^{v_i^2}-1\le e^M v_i^2$. For $\abs{a_i}\le2c$ we have $\abs{\theta a_i}\le1$, so $\sin^2(\theta a_i)\ge\theta^2a_i^2/4$. Summing gives at least $\theta^2/8$ from the sines and at most $Me^M$ from the tilt. Taking the square root bounds the product by $e^{Me^M/2}e^{-\theta^2/16}$, whose integral over $t$ is at most $C_Mc$. In the second case the factor is $1-d^2(1-\cos\theta a_i)$, the product is at most $e^{-d^2\theta^2/16}$, and the integral is at most $Cc/d$.
 \end{proof}
-
-The lemma bounds the probability that $a\cdot X$ lies in a given interval of length $c$ by $Cc$, also after an exponential tilt.
 
 \subsection{Stein's method for smooth tests}
 We need two comparisons with a normal variable. A test $q$ has Lipschitz constant $L$. For $\abs u=1$ put $U=u\cdot X$, $B=\sum u_i^4$, $m\ge\max\abs{u_i}$.

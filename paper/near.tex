@@ -11,8 +11,6 @@ For every $\eta>0$ there is a $d_0>0$ such that the following holds for all~$n$,
 
 The treatment of a large weight follows Shmalo~\cite[Lemmas~4.2 and~4.3]{Shmalo}. Lemma~\ref{lem:loss} is a quantitative form of Shmalo's Lemma~3.3. The variant below uses the linear coefficients of the averaged sign of the flipped block to test the affine halfspace, and a pointwise cosine bound in place of a supremum to obtain a saving linear in~$\ell$.
 
-The proposition also follows from Shmalo's theorems. Along a sequence satisfying its hypothesis with $d\to0$, the lower bound $\NS_{d^2}\ge\K\arcsin d$ and~\eqref{eq:shmalo} give $\NS_{d^2}/d\to\K$. By~\cite[Theorem~1.2]{Shmalo} the weights $\abs{a_i}\ge cd$ then carry mass $o(1)$ for every $c>0$. Thus $\ell\le c^2+o(1)$, and the largest weight tends to zero.
-
 \subsection{The averaged sign of the flipped block}
 Let $I$ contain each index independently with probability $d^2$. Put $V_I(x)=\sum_{i\in I}a_ix_i$ and
 \[
@@ -83,14 +81,14 @@ where $Y$ is an independent uniform point. We estimate $\Psi$ in two ways. First
 \begin{equation}\label{eq:window}
  \Psi(c)\le\one_{\abs c\le\omega}+\frac{2\tau_0}\omega .
 \end{equation}
-For $\abs c>\omega$ one may subtract $\sgn c$ because of $\E v\cdot X=0$, and $\abs{\sgn(c+y)-\sgn c}\le2\abs y/\abs c$. Second, if $\tau_0>0$ and $\abs{t_i}\le\tau\tau_0$ for all~$i$ with $\tau\le\frac12$, then
+For $\abs c>\omega$ one may subtract $\sgn c$ because of $\E v\cdot X=0$, and $\abs{\sgn(c+y)-\sgn c}\le2\abs y/\abs c$. Second, if $\tau_0>0$ and $\abs{t_i}\le\tau\tau_0$ for all~$i$ with $0<\tau\le\frac12$, then
 \begin{equation}\label{eq:rest}
  \Psi(c)\le\K(1+2d^2)e^{-c^2/(2\tau_0^2)}+4200\tau .
 \end{equation}
 This follows from Lemma~\ref{lem:affine} for $t/\tau_0$ and the threshold $-c/\tau_0$, because $2\varphi(s)=\kappa e^{-s^2/2}$ and by Lemmas~\ref{lem:mask}(iii) and~\ref{lem:loss} $\frac1{\tau_0}t\cdot v=\frac1{\tau_0}t\cdot q\le\kappa(1+2d^2)$.
 
 \begin{proof}[Proof of Proposition~\ref{prop:rigid}]
-Since $1-2d^2\le\cos2d$, the hypothesis gives $\NS_{d^2}(f)\ge\K\arcsin d\ge\K d$.
+Since $1-2d^2\le\cos2d$, the hypothesis gives $\NS_{d^2}(f)\ge\K d$.
 
 \emph{No large weight.} Following Shmalo~\cite[Lemmas~4.2 and~4.3]{Shmalo}, suppose $\abs{a_{i_0}}>\eta$. A flip of $Y_{i_0}$ moves $a_H\cdot Y$ by more than $2\eta$, if $i_0\in H$. So of the two values at most one lies in $[-\eta,\eta]$, and
 \[
@@ -104,13 +102,13 @@ in the second \eqref{eq:head} and~\eqref{eq:window} with $\omega=\eta$ give $\NS
 
 \emph{Small loss.} Let $\eta'\le\eta$ and $d\le d_1(\eta')$. Then all $\abs{a_i}\le\eta'$. Take $H=\emptyset$ and keep the loss in Lemma~\ref{lem:loss}:
 \begin{equation}\label{eq:small}
- \K\le\frac{\NS}d\le d+\kappa\bigl(\kappa(1+2d^2)-c_0\ell\bigr)+4200\eta' .
+ \K\le\frac{\NS}d\le\K+2d+4200\eta'-\kappa c_0\ell .
 \end{equation}
 So $\ell\lesssim d+\eta'$, which is at most~$\eta$ for suitable $\eta'$ and~$d$.
 \end{proof}
 
 \begin{corollary}[sharp constant in Peres' theorem]\label{cor:peres}
-For every $\eta>0$ there is an $\eps_1>0$ such that $\NS_\eps(f)\le(\frac2\pi+\eta)\sqrt\eps$ for every halfspace and $0<\eps\le\eps_1$.
+For every $\eta>0$ there is a $d_1>0$ such that $(1-S_{1-2d^2}(f))/2\le(\frac2\pi+\eta)d$ for every halfspace and $0<d\le d_1$.
 \end{corollary}
 
 \begin{proof}

@@ -107,7 +107,7 @@ end EndSeq
 
 def EndRigidity : Prop := CompactGoal → ¬ FullGoal → ∃ n, Nonempty (EndSeq n)
 
-/-- Tasks 31–34. The narrow sparse estimates apply also after deleting one
+/-- The narrow sparse estimates apply also after deleting one
 coordinate by setting it to zero. The tilted estimates at c = b,d allow
 any bounded-norm linear form, including zero. -/
 structure EndEstimates : Prop where
@@ -123,7 +123,7 @@ structure EndEstimates : Prop where
     0 < d → d ^ 2 ≤ 1 / 2 → 0 < c → 1 / 2 ≤ endMass a (2 * c) →
     sparseMean a d (fun x => 1 / (1 + |(x - y) / c| ^ 2)) ≤ C * (c / d)
 
-/-- Shared data supplied by tasks 35–36. g is the smoothed sign at unit
+/-- The function g is the smoothed sign at unit
 scale. The last two spectral identities use angular frequency. -/
 structure EndCut where
   g : ℝ → ℝ

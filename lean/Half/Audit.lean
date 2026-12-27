@@ -12,7 +12,7 @@ import Half.HeadMain
 import Half.HeadRemarks
 import Half.HeadExplicit
 
-/-! Prints the definitions in the theorems and in the examples, their statements and their axioms; `check.sh` compares the output with `audit.txt`. -/
+/-! Prints the definitions in the theorems and in the examples, their statements and their axioms. -/
 
 #print Halfspace.Cube
 #print Halfspace.sg

@@ -15,11 +15,13 @@ theorem regular_noise : \(\exists\) \(\delta\) : \(\mathbb{R}\), 0 < \(\delta\) 
 
 The file \texttt{FinalChallenge.lean} states both theorems a second time. It imports only mathlib and writes out all sums. The two versions agree by definition, and the theorems are applied to the second one in \texttt{FinalCheck.lean}. The file \texttt{FinalControls.lean} proves that each statement becomes false if $r=1$ is admitted or if $\frac2\pi$ is replaced by~$\frac3\pi$. The proofs use the three standard axioms \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}, and no result from the literature is assumed. The input~\eqref{eq:input} is proved in Lean in~\cite{P2} and is part of the source.
 
-On December 26, 2026, a clean build of the sources in this repository compiled all $276$ modules of the noise development and its dependencies in $1{,}437$ seconds on one core. Lean and the external libraries were already installed. The export of \texttt{NoiseChallenge.verifiedNearOne} and \texttt{NoiseChallenge.verifiedFull} with all their dependencies occupied $661{,}580{,}551$ bytes. On two runs, \texttt{nanoda} 0.4.31 checked $70{,}040$ declarations without errors, allowing only the three axioms above.
+The file \texttt{FlipProbability.lean} proves the equivalent bounds on the probability of a change directly from the two stability theorems. It writes the probability as a finite sum with one factor $1-\eps$ for an unchanged bit and $\eps$ for a flipped bit, then uses $S_{1-2\eps}=1-2\NS_\eps$ and $\arccos r=\pi/2-\arcsin r$.
 
-The \texttt{con-leche} checker bundled with Lean 4.37.0-rc2 accepted $67{,}695$ declarations in the same proof export in verified mode and matched both theorems against a separate export of the statements in \texttt{FinalChallenge.lean}. These are the counts reported by the two programs. As a control, we replaced $2/\pi$ by $3/\pi$ in both target statements and reused the verified proof in trusted mode. The comparison failed at the first target, \texttt{verifiedNearOne}, because its type differed.
+A clean build of the sources in this repository compiled $277$ modules in $859$ seconds on one core with Lean and its external libraries already installed. We exported the two main theorems, their independently stated versions, both probability bounds, both parts of Theorem~\ref{thm:compact}, Corollary~\ref{cor:peres} and the four refutations with their dependencies. The export contained $662{,}478{,}108$ bytes. The checker \texttt{nanoda} 0.4.31 checked $70{,}083$ declarations without errors in $111.80$ seconds including export, allowing only the three axioms above.
 
-The table uses names relative to \texttt{Halfspace.Noise} and files in \texttt{lean/Noise}. For Proposition~\ref{prop:slices} the formalization treats moving slices for the constant, linear and absolute value tests, then proves the approximation and summation estimates needed in Section~\ref{sec:round}. For Proposition~\ref{prop:balance} the table gives the consequence of~\eqref{eq:balance} for sequences of counterexamples, with zero, one or two tests.
+The \texttt{con-leche} checker bundled with Lean 4.37.0-rc2 accepted $67{,}738$ declarations in the same proof export in verified mode and matched four separately exported targets in $46.13$ seconds. These were the two stability statements and the two probability bounds. The counts are those reported by the two checkers. For a control we changed $2/\pi$ to $3/\pi$ in both stability targets. Reusing the verified proof in trusted mode, \texttt{con-leche} rejected the first changed target, \texttt{verifiedNearOne}, after $42.69$ seconds. The repository README gives the export hash and details of the comparison.
+
+The table uses names relative to \texttt{Halfspace.Noise} and files in \texttt{lean/Noise}. The slice comparisons distinguish fixed and moving slices. Proposition~\ref{prop:balance} concerns only a sequence satisfying~\eqref{eq:fail}.
 \begin{center}
 \small
 \begin{tabular}{@{}lll@{}}
@@ -46,8 +48,8 @@ Section~\ref{sec:round}, cases (i) and (ii) & \texttt{Round.pair\_case}, \texttt
 \end{tabular}
 \end{center}
 
-The file \texttt{claims.md} lists the formal results used for each numbered statement. The accounts of earlier work and priority and the majority limit~\cite{Gopi,LS} are not formalized here. The observation about zero on ties, the deduction of Proposition~\ref{prop:rigid} from Shmalo's theorems, and the example after Proposition~\ref{prop:balance} are outside the formalization.
+The file \texttt{claims.md} lists the formal results used for each numbered statement. The majority limit and the resulting sharpness assertion are taken from~\cite{Gopi,LS}. The accounts of prior work are bibliographic.
 
 \emph{Provenance.} AI systems found the proofs, wrote the Lean formalization, searched the literature and wrote this paper (Anthropic Claude and OpenAI Codex). Lean has checked the formal proofs. No person has checked the arguments.
-% SEARCH After checking the sources, insert “On Month D, YYYY, we searched arXiv (including ancillary files), Crossref, OpenAlex, Hexagon, Zenodo, Figshare, GitHub code and public mathematics collections on GitHub.”
+On December 26, 2026, we searched arXiv, Crossref, OpenAlex, Hexagon, Zenodo, Figshare, AIRR.SCIENCE and GitHub code, the ancillary supplement of~\cite{KD}, and the file or title lists of several public mathematics collections on GitHub.
 The literature search was not exhaustive.

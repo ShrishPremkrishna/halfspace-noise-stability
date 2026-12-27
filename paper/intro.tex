@@ -13,14 +13,11 @@ A \emph{halfspace} is a function
 \[
  f(x)=\sgn(a\cdot x-s),\qquad a\in\R^n,\ \abs a=1,\ s\in\R,
 \]
-with one fixed value, $1$ or~$-1$, at all points with $a\cdot x=s$, the \emph{ties}. Here $\abs a$ is the Euclidean norm. The choice of a sign matters. With value zero on ties, a sum of an even number of equal weights at $s=0$ gives $S_1(f)=1-\Pr(a\cdot X=0)<1$. Thus comparison with the majority limit would fail by continuity near $1$. Put
+with one fixed value, $1$ or~$-1$, at all points with $a\cdot x=s$, the \emph{ties}. Here $\abs a$ is the Euclidean norm. Put
 \begin{equation}\label{eq:G}
  \K=\frac2\pi,\qquad G(r)=\K\arcsin r .
 \end{equation}
-Two standard normal variables of correlation $r$ have the same sign with probability $\frac12+\frac1\pi\arcsin r$ (Sheppard). So $G(r)$ is the limit of $S_r(\Maj_n)$ for the majority $\Maj_n(x)=\sgn(x_1+\dots+x_n)$ as $n\to\infty$ over odd~$n$. In terms of $\eps$ we have
-\[
- \frac{1-G(1-2\eps)}2=\frac1\pi\arccos(1-2\eps)=\K\arcsin\sqrt\eps=\K\sqrt\eps+O(\eps^{3/2}).
-\]
+By the known majority limit~\cite[Proposition~5]{Gopi}, also formalized in~\cite{LS}, $S_r(\Maj_n)\to G(r)$ for $\Maj_n(x)=\sgn(x_1+\dots+x_n)$ as $n\to\infty$ over odd~$n$. Equivalently, the limiting probability of a change is $\arccos(1-2\eps)/\pi$~\cite[Theorem~2.45]{OD}.
 
 \begin{conjecture}[Gopi {\cite[Conjecture~3]{Gopi}}]
 Every halfspace satisfies $S_r(f)\ge G(r)$ for all $0\le r\le1$.
@@ -29,13 +26,13 @@ Every halfspace satisfies $S_r(f)\ge G(r)$ for all $0\le r\le1$.
 Gopi~\cite[Definition~2]{Gopi} takes a representation without ties. Moving the threshold slightly gives such a representation for either fixed sign on ties.
 
 \subsection{What was known}
-Benjamini, Kalai and Schramm~\cite{BKS} proved that halfspaces are uniformly stable, $\NS_\eps(f)\le C\eps^{1/4}$ (Theorem~1.8 there), and asked for the best exponent (Question~3.1). The statement that for odd~$n$ no halfspace is less stable than $\Maj_n$, at any correlation, is known as the \emph{Majority Is Least Stable} conjecture and is attributed to Benjamini, Kalai and Schramm in O'Donnell's list of open problems~\cite{Open} and book~\cite[Section~5.5]{OD}. For every odd $n\ge5$ the first counterexamples are in Gopi~\cite[Section~3.2, Theorem~11]{Gopi}. Jain~\cite{Jain} gave an example for $n=5$ and records independent discoveries by Heilman and Kane. Biswas and Sarkar~\cite[Theorem~2]{BS} proved the comparison for $n=1,3$ and independently gave another family for odd $n\ge5$ (see also~\cite[discussion after Theorem~4]{KKM}).
+Benjamini, Kalai and Schramm~\cite{BKS} proved that halfspaces are uniformly stable, $\NS_\eps(f)\le C\eps^{1/4}$ (Theorem~1.8 there), and asked for the best exponent (Question~3.1). The statement that for odd~$n$ no halfspace is less stable than $\Maj_n$, at any correlation, is known as the \emph{Majority Is Least Stable} conjecture and is attributed to Benjamini, Kalai and Schramm in O'Donnell's list of open problems~\cite{Open} and book~\cite[Section~5.5]{OD}. For every odd $n\ge5$ counterexamples are in Gopi~\cite[Section~3.2, Theorem~11]{Gopi}. Jain~\cite{Jain} gave an example for $n=5$ and records independent discoveries by Heilman and Kane. Biswas and Sarkar~\cite[Theorem~2]{BS} proved the comparison for $n=1,3$ and independently gave another family for odd $n\ge5$ (see also~\cite[discussion after Theorem~4]{KKM}).
 
 For odd $n$, $S_r(\Maj_n)$ is nonincreasing in $n$ with limit $G(r)$ and in particular is at least $G(r)$, by Gopi~\cite[Proposition~5 and Theorem~13]{Gopi} (the proof of Theorem~13 is credited to Swagato Sanyal) and O'Donnell~\cite[Theorem~5.18]{OD}. Liew and Schlesinger~\cite{LS} formalized the lower bound and the limit in Lean. For each fixed halfspace in odd dimension, Gopi~\cite[Corollary~5]{Gopi} proved
 \[
  S_r(f)\ge S_r(\Maj_n)\ge G(r)
 \]
-in a neighbourhood of $1$ depending on $f$. For odd $n\ge5$ and halfspaces of mean zero, Kamath, Kumar and Manurangsi~\cite[Theorems~9 and~10]{KKM} proved the first inequality for $r>1-\frac8{(n+7)(n-1)}$ and gave examples where it fails for $0<r<1-\frac8{(n-3)^2+6}$.
+in a neighbourhood of $1$. Gopi notes that this neighbourhood depends on the function; as Shmalo~\cite{Shmalo} observes, for each fixed $n$ there is a common one. For odd $n\ge5$ and halfspaces of mean zero, Kamath, Kumar and Manurangsi~\cite[Theorems~9 and~10]{KKM} proved the first inequality for $r>1-\frac8{(n+7)(n-1)}$ and gave examples where it fails for $0<r<1-\frac8{(n-3)^2+6}$.
 
 The comparison with the limit alone is Gopi's Conjecture~3. O'Donnell's book calls it a plausible replacement for the finite comparison~\cite[after Remark~5.36]{OD}. Kamath, Kumar and Manurangsi state it for halfspaces of mean zero in odd dimension~\cite[Conjecture~1]{KKM}. For strict halfspaces with $s=0$ and all $\abs{a_i}\le h$, Gopi~\cite[Theorem~14]{Gopi} proves
 \begin{equation}\label{eq:known}
@@ -56,6 +53,7 @@ for every halfspace, with an absolute constant~$C$. As Shmalo observes, this giv
  W(a):=\sum_i\bigl(\E\sgn(a\cdot X)X_i\bigr)^2\ge\K+10^{-7}\sum_ia_i^4.
 \end{equation}
 
+\newpage
 \subsection{Results}
 
 \begin{theorem}\label{thm:near}
@@ -66,7 +64,7 @@ There is an absolute constant $0<r_0<1$ such that every halfspace, in every dime
 Equivalently, there is an absolute $\eps_0>0$ such that $\NS_\eps(f)<\frac1\pi\arccos(1-2\eps)$ for every halfspace and all $0<\eps\le\eps_0$.
 \end{theorem}
 
-Gopi's Corollary~5 gives a neighbourhood for each fixed function. Here the interval for comparison with $G(r)$ is common to all functions and dimensions. For $0<\eps\le\eps_0$ the exact limit $\K\arcsin\sqrt\eps$ replaces the leading term $\K\sqrt\eps$ and the error in~\eqref{eq:shmalo}. This limit is strictly larger than $\K\sqrt\eps$ and cannot be lowered at any such~$\eps$.
+Gopi's Corollary~5 gives a neighbourhood for each fixed function, hence for each fixed dimension. Here the interval for comparison with $G(r)$ is common to all functions and dimensions. The known majority limit~\cite[Proposition~5]{Gopi}, also proved in Lean by Liew and Schlesinger~\cite{LS}, gives sharpness at each such $\eps$. We use that result by citation.
 
 \begin{theorem}\label{thm:regular}
 There is an absolute constant $\delta>0$ such that every halfspace with $\abs{a_i}\le\delta$ for all~$i$, with any threshold and either value on ties, satisfies
@@ -83,7 +81,7 @@ For $r$ in a compact range the gain can be quantified. Write
 \begin{theorem}\label{thm:compact}
 Let $0<R<1$.
 \begin{enumerate}
-\item There is a constant $L$ depending only on $R$ such that for every unit vector $a$ with $\abs{a_i}\le h\le\frac1{3000}$ for all~$i$, the function $f(x)=\sgn(a\cdot x)$ with $\sgn0=0$, and $0<r\le R$,
+\item There is a constant $L$ depending only on $R$ such that for every $0<h\le\frac1{3000}$ and unit vector $a$ with $\abs{a_i}\le h$ for all~$i$, the function $f(x)=\sgn(a\cdot x)$ with $\sgn0=0$, and $0<r\le R$,
 \[
  S_r(f)\ge G(r)+\lambda(r)\Bigl(W(a)-\K-\bigl(\sqrt{W(a)}-\sqrt\K\bigr)^2\Bigr)-L\,r\,h\,\beta .
 \]
@@ -93,7 +91,7 @@ Let $0<R<1$.
 
 Theorems~\ref{thm:near} and~\ref{thm:compact} together give Theorem~\ref{thm:regular}: take $R=r_0$. The methods are different. Theorem~\ref{thm:compact} transfers~\eqref{eq:input} to positive~$r$ and does not need the later sections. For Theorem~\ref{thm:near} the input~\eqref{eq:input} is not used at all.
 
-\emph{What is not proved.} These results leave open the comparison for halfspaces with a large weight at intermediate correlations. No value of $r_0$ or~$\delta$ is obtained. The proof of Theorem~\ref{thm:near} is by contradiction and passes to subsequences.
+\emph{What is not proved.} These results do not settle the comparison throughout $0<r<r_0$ for halfspaces with some $\abs{a_i}>\delta$. No value of $r_0$ or~$\delta$ is obtained. The proof of Theorem~\ref{thm:near} is by contradiction and passes to subsequences.
 
 \subsection{Ideas}\label{sec:ideas}
 
@@ -101,17 +99,17 @@ Theorems~\ref{thm:near} and~\ref{thm:compact} together give Theorem~\ref{thm:reg
 \[
  S_{r}(f)=\E(T_{\sqrt r}f)^2\ge2\E f\,T_{\sqrt r}g-\E g^2 .
 \]
-For the Gaussian halfspace the optimal $g$ is an error function of $a\cdot x$. The test here takes the same function of $u\cdot x$, where $u$ is the direction of the vector $\bigl(\hat f(\{i\})\bigr)_i$. With this rotation the linear part of the test sees all of $W(a)$. The remaining terms of order $\beta$ come from the fourth cumulants of the bits. There are four of them, and they cancel identically for every~$r$. What is left is~\eqref{eq:input}.
+We use an error function of $u\cdot x$, where $u$ is the direction of the vector $\bigl(\hat f(\{i\})\bigr)_i$. With this rotation the linear part of the test sees all of $W(a)$. The remaining terms of order $\beta$ come from the fourth cumulants of the bits. There are four of them, and they cancel identically for every~$r$. What is left is~\eqref{eq:input}.
 
 \emph{Reduction near $r=1$ (Section~\ref{sec:near}).} The large-weight argument follows Shmalo~\cite[Lemmas~4.2 and~4.3]{Shmalo}, and Lemma~\ref{lem:loss} quantifies Shmalo's Lemma~3.3. This variant tests with the linear coefficients of the averaged sign of the flipped block and bounds the loss directly without taking a supremum. Let $r=1-2d^2$, so that $\eps=d^2$, and let $I$ be the random set of flipped bits. On a disagreement the sign of $\sum_{i\in I}a_iX_i$ is $f(X)$. So $\NS_\eps(f)=\E fQ$, where $Q$ is the average of this sign over $I$. The function $Q$ has linear coefficients at most $d^2$ each, and its part of higher degree is negligible. Therefore boundedly many large weights are free of charge, and the weights outside behave as in a Gaussian halfspace. It follows that a sequence of counterexamples with $r\to1$ has small weights, and that the weights are small even on the scale~$d$: the \emph{loss}
 \[
  \ell=\sum_ia_i^2\min\Bigl(1,\frac{a_i^2}{d^2}\Bigr)
 \]
-tends to~$0$. This also follows from Shmalo's characterization of equality in the limit.
+tends to~$0$. Compare Shmalo’s characterization of equality in the limit~\cite[Theorem~1.2]{Shmalo}.
 
 \emph{Smoothing (Sections~\ref{sec:smooth} and~\ref{sec:residual}).} The typical size of $\sum_{i\in I}a_iX_i$ is~$d$. The proof smooths the sign on the smaller scale $b=d\sqrt\ell$, on which the light weights still give Gaussian behaviour. The smoothed sign has stability at least $G(r)+c\,d\ell$, and the gain is computed from the fourth cumulants of the flipped part. Hence only the rest, which lives where $\abs{a\cdot X}\lesssim b$, can cause a counterexample, and it must do so on the order~$d\ell$.
 
-\emph{Resonance (Sections~\ref{sec:lattice} and~\ref{sec:round}).} This is possible only if $a=\rho(k+w)$ with an integer vector $k$, a bounded error vector $w\perp a$ and a spacing $\rho$ comparable with~$b$. Then all terms of order $\rho^2/d$ can be written in terms of the distance of $w\cdot X$ to the integers of one parity. If $w\cdot X$ is close to a wrong value, there is a deficit. It is repaid by linear tests in the direction of $w$, perpendicular to $a$, by Szarek's inequality~\cite{Sz}. In two exceptional configurations the balance is exactly zero. Then the slices $k\cdot X=j$ contain ties of a reference form that is a multiple of $a$ up to a small vector $B$, and since $f$ itself has no ties, $B\ne0$. The test in the direction of $B$ gives a gain that does not tend to zero. This last step adapts the argument of~\cite{P1} at $r\to0$. The links with Ky and Dang and with Eriksson are detailed in Section~\ref{sec:lattice}.
+\emph{Resonance (Sections~\ref{sec:lattice} and~\ref{sec:round}).} This is possible only if $a=\rho(k+w)$ with an integer vector $k$, a bounded error vector $w\perp a$ and a spacing $\rho$ comparable with~$b$. The balance~\eqref{eq:balance} uses the squared distance of $w\cdot X$ to integers of one parity. Linear tests and stability in Szarek's inequality~\cite{Sz,DDS} leave two possible configurations. In each, the slices $k\cdot X=j$ contain ties of a reference form. Strictness gives a further test with a positive lower bound on its normalized projection, contradicting the balance. This last step adapts the argument of~\cite{P1} at $r\to0$. The links with Ky and Dang and with Eriksson are detailed in Section~\ref{sec:lattice}.
 
 \subsection{Conventions}
-We write $\kappa=\sqrt\K=\E\abs g$, where $g$ always denotes a standard normal variable, $\varphi$ for its density and $\Phi$ for its distribution function. The function $\sgn$ has $\sgn0=0$ unless a value on ties is specified. $A\lesssim B$ means $A\le CB$ with an absolute constant~$C$; in Section~\ref{sec:compact} the constant may depend on~$R$. A halfspace, or its normal, is \emph{strict} if there are no ties. All estimates are uniform in the dimension.
+We write $\kappa=\sqrt\K=\E\abs g$, where $g$ always denotes a standard normal variable, $\varphi$ for its density and $\Phi$ for its distribution function. The function $\sgn$ has $\sgn0=0$ unless a value on ties is specified. $A\lesssim B$ means $A\le CB$ with an absolute constant~$C$; in Section~\ref{sec:compact} the constant may depend on~$R$. A halfspace, or its normal, is \emph{strict} if there are no ties. In Sections~\ref{sec:lattice} and~\ref{sec:round} constants may depend on the fixed subsequence and cutoff. All estimates are uniform in the dimension.

@@ -4,7 +4,7 @@
 We split $f=\sgn S$ into a smooth function of $S$ and a rest that lives on $\abs S\lesssim b$. The scale $b=d\sqrt\ell$ lies between two others. It is smaller than~$d$, the size of the change of~$S$ under the noise, so the smooth part still sees nearly all the instability. By Lemma~\ref{lem:split} the weights up to $2b$ carry most of the mass, so $S$ is spread out on this scale, and its characteristic function is damped on frequencies up to a small multiple of~$1/b$. If the smoothed sign has no higher frequencies, all comparisons with the normal law are comparisons of characteristic functions.
 
 \subsection{The cutoff}
-We fix a real even smooth function $\psi$, equal to $1$ near $0$ and zero off $[-\frac1{100},\frac1{100}]$, and let $k$ be its inverse Fourier transform, $\psi(t)=\int k(x)e^{-itx}dx$. The function $k$ is even and rapidly decreasing, $\int k=1$ and $\int x^jk(x)\,dx=0$ for all $j\ge1$. It changes its sign. Put
+We fix a real even smooth function $\psi$, equal to $1$ near $0$ and zero off $[-\frac1{100},\frac1{100}]$, and let $k$ be its inverse Fourier transform, $\psi(t)=\int k(x)e^{-itx}dx$. The function $k$ is even and rapidly decreasing, $\int k=1$ and $\int x^jk(x)\,dx=0$ for all $j\ge1$. Put
 \[
  G_1(x)=\int\sgn(x-y)k(y)\,dy,\qquad D_1=\sgn-G_1,\qquad \widetilde f=G_1(S/b),\qquad \Delta=f-\widetilde f=D_1(S/b).
 \]
@@ -28,7 +28,7 @@ In particular there is an absolute $c_1>0$ with
 \end{equation}
 \end{proposition}
 
-The integral is the saving of Lemma~\ref{lem:loss}. The proof occupies the rest of this section. The second bound in~\eqref{eq:saving} has the sharp constant for lattices, which we need in Section~\ref{sec:round}.
+The integral is the saving of Lemma~\ref{lem:loss}. The proof occupies the rest of this section. We use the coefficient of $L/d$ in the second bound of~\eqref{eq:saving} in Section~\ref{sec:round}.
 
 \begin{proof}[Proof of~\eqref{eq:saving} from~\eqref{eq:smooth}]
 For the first bound use $J\ge\frac1{100}\ell$ on $[1,2]$. For the second keep in $J$ only the indices in~$\mathcal L$ and use $R_4(y)\ge\frac{y^4}{24}-\frac{y^6}{720}$. As $a_i^2\le d^2\sqrt\ell$ on~$\mathcal L$,
@@ -55,7 +55,7 @@ For fixed $v$ the function $u\mapsto P(u,v)-1$ is even, its integral norm is at 
 \end{lemma}
 
 \begin{proof}
-For $b\to0$ the function $P(\cdot,v)-1$ is $-2$ on $\abs u<\abs v$ and $0$ outside. The difference is bounded by rapidly decreasing functions of $(u\pm v)/b$. Multiply the two representations~\eqref{eq:sine} for the support. This is done with a cutoff at $t=0$, which is removed by dominated convergence.
+Oddness of $G_1$ gives evenness. Compare the two smoothed signs with the corresponding sharp signs. Their product differs from $1$ on an interval of length $2\abs v$, apart from endpoints. The smoothing errors are bounded by rapidly decreasing functions of $(u\pm v)/b$. Multiply the two representations~\eqref{eq:sine} for the support assertion. This is done with a cutoff at $t=0$, which is removed by dominated convergence.
 \end{proof}
 
 On $b\abs t\le\frac1{50}$ we compare characteristic functions. If $q_I\le\frac18$, the weights up to $2b$ outside $I$ carry mass at least~$\frac12$, for large~$m$, also after the removal of one of them. Telescoping with $\abs{\cos y-e^{-y^2/2}}\lesssim y^4$ gives
@@ -64,23 +64,23 @@ On $b\abs t\le\frac1{50}$ we compare characteristic functions. If $q_I\le\frac18
 \]
 By Lemma~\ref{lem:slice} the replacement of $U_I$ by a normal variable costs at most $C\beta(b+\abs{V_I})$, which in the mean is $O(\beta d)=o(d\ell)$. The event $q_I>\frac18$ has probability $O(d^2\beta)$ by~\eqref{eq:var} and is negligible.
 
-The variance $1-q_I$ of the normal variable depends on $I$. For a variance $w$ let $F_w(v)=\E P(\sqrt w\,g,v)$. The first two derivatives in $w$ are bounded near $w=1$. By~\eqref{eq:var} the Taylor expansion at $w=p$ gives, up to $O(d^2\beta)$,
+The variance $1-q_I$ of the normal variable depends on $I$. For a variance $w$ let $F_w(v)=\E P(\sqrt w\,g,v)$. Write $B_w(v)=\frac1{2w}\int P(\sqrt w\,x,v)\varphi''(x)\,dx$. In the Gaussian multiplier $e^{-wt^2/2}$ expand at $w=p$ with $w=p-z$, $z=q_I-d^2$. For $p\ge3/4$ and $\abs z\le1/4$ the remainder after the linear term is bounded by $z^2t^4 e^{-t^2/16}$. The multiplier of the linear term is $zt^2e^{-pt^2/2}/2$, corresponding to $-zB_p$. Using~\eqref{eq:var} to average the error gives
 \begin{equation}\label{eq:linearized}
- S_r(\widetilde f)=\E F_p(V_I)-\E(q_I-d^2)\,\partial_wF_w(V_I)\big|_{w=p}+o(d\ell).
+ S_r(\widetilde f)=\E F_p(V_I)-\E(q_I-d^2)\,B_p(V_I)+o(d\ell).
 \end{equation}
 
 \subsection{The spectrum of the averaged function}
-Since $P(u,v)=-P(v,u)$, Lemma~\ref{lem:slice} gives also that $F_p+1$ and $\partial_wF_w|_{w=p}$ are functions of $v$ with Fourier transforms supported on $b\abs t\le\frac1{50}$.
+Since $P(u,v)=-P(v,u)$, Lemma~\ref{lem:slice} gives also that $F_p+1$ and $B_p$ are functions of $v$ with Fourier transforms supported on $b\abs t\le\frac1{50}$.
 
 \begin{lemma}\label{lem:spectrum}
-Let $\alpha_0$ and $\alpha_1$ be the Fourier transforms of $F_p+1$ and of $\partial_wF_w|_{w=p}$. Then $t^2\alpha_0(t)$ and $t^2\alpha_1(t)$ are bounded by an absolute constant. For every fixed $z>0$
+Let $\alpha_0$ and $\alpha_1$ be the Fourier transforms of $F_p+1$ and of $B_p$. Then $t^2\alpha_0(t)$ and $t^2\alpha_1(t)$ are bounded by an absolute constant. For every fixed $z>0$
 \[
  \Bigl(\frac zd\Bigr)^2\alpha_0\Bigl(\frac zd\Bigr)\longrightarrow4\kappa .
 \]
 \end{lemma}
 
 \begin{proof}
-For the sharp sign, that is for $b\to0$, the function $F_p(v)+1$ is $2\Pr(\sqrt p\abs g>\abs v)$. It has a corner at $0$, in which the derivative jumps by $-8\varphi(0)/\sqrt p$. A corner gives the decay $t^{-2}$, here with the constant $8\varphi(0)=4\kappa$. We must see that the smoothing does not disturb this, uniformly in~$b$.
+We estimate both transforms by integration by parts.
 
 Let $\sigma_v(t)=\int(P(u,v)-1)\cos(tu)\,du$ be the transform in Lemma~\ref{lem:slice}. From $P(u,v)=-P(v,u)$ we get
 \[
@@ -99,11 +99,7 @@ Hence $t\alpha_0(t)=4\int k(y)\,\omega_t(y)\,dy$ with
  t\sqrt p\,\omega_t(y)&=2\int k(z)\,\varphi\Bigl(\frac{b(z-y)}{2\sqrt p}\Bigr)\cos\Bigl(\frac{tb(z+y)}2\Bigr)dz\notag\\
  &\quad-\int G_1\Bigl(y+\frac{2\sqrt px}b\Bigr)\cos\bigl(t(by+\sqrt px)\bigr)\,x\varphi(x)\,dx .\label{eq:wave}
 \end{align}
-Both terms are bounded by absolute constants, and $p\ge\frac12$. This proves the bound for $t^2\alpha_0(t)$. For $\alpha_1$ note that
-\[
- \partial_wF_w(v)=\frac1{2w}\int P(\sqrt wx,v)\,\varphi''(x)\,dx .
-\]
-The proof is the same with $\varphi''/(2p)$ in place of~$\varphi$.
+Both terms are bounded by absolute constants, and $p\ge\frac12$. This proves the bound for $t^2\alpha_0(t)$. For $\alpha_1$ the same proof uses $\varphi''/(2p)$ in place of~$\varphi$.
 
 \emph{The limit.} Let $t=z_0/d$ with fixed $z_0>0$. Since $b/d\to0$, $tb\to0$. For fixed $y$ the first term of~\eqref{eq:wave} tends to $2\varphi(0)\int k=\kappa$. The second term has the same form as $\omega_t$, with $x\varphi$ in place of $\varphi$ and the cosine in place of the sine. One more integration by parts of the same kind shows that it is $O(1/t)=O(d)$. So $t\sqrt p\,\omega_t(y)\to\kappa$ for every~$y$, boundedly, and
 \[
