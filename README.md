@@ -37,3 +37,5 @@ From the repository root, `make pdf` uses latexmk and pdfLaTeX to build the pape
 The two external checkers read the dependencies of `NoiseChallenge.verifiedNearOne` and `NoiseChallenge.verifiedFull`, exported together from `Noise.FinalCheck` by lean4export 3.1.0. The proof export was 661,580,551 bytes (SHA-256 `c569e073225b8fe1b13d94699edde13247b090b7152a257f6a95e80c06ca0c87`). The declaration counts above are those reported by each program.
 
 For the comparison, the independent target used the definitions in `Noise/FinalChallenge.lean` with the two statements as obligations, in a separate environment. The proof imports no such obligations. The verified comparison took about 43 seconds on one worker. The control changed the numerator from 2 to 3 in the definitions of both `nearOne` and `full`. The checker stopped at the first mismatch after 41.6 seconds. The two mathematical refutations are in `Noise/FinalControls.lean`.
+
+The [paper](LICENSE-PAPER.txt) is licensed under CC BY 4.0 and the [Lean development](lean/LICENSE) under the MIT License.
